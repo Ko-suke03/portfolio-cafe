@@ -1,0 +1,926 @@
+/* --- 基本設定（コメダ風の温かみのあるクリーム背景と和モダン明朝） --- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4ece1; /* 温かみのある生成り・クリーム色 */
+  color: #2b1810; /* 濃いコーヒーブラウン */
+  letter-spacing: 0.05em;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* --- 見出し（毛筆フォント・和風の二重線） --- */
+.section-title {
+  font-family: "Yuji Boku", serif;
+  font-size: 2.2rem;
+  font-weight: normal;
+  text-align: center;
+  color: #3e1f14;
+  margin-top: 0;
+  margin-bottom: 35px;
+  padding-bottom: 12px;
+  border-bottom: 3px double #8c2d19;
+  letter-spacing: 0.12em;
+}
+
+/* --- ヘッダー（重厚なダークブラウン） --- */
+.site-header {
+  background: linear-gradient(180deg, #ffffff 0%, #fff4f0 100%);
+  color: #ffffff;
+  padding: 16px 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* --- ロゴ（傾きなし・毛筆フォント＆手描き画像両対応） --- */
+.logo {
+  font-family: Hachi Maru Pop / Yomogi;
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: normal;
+  cursor: pointer;
+  color: #c0b412;
+  letter-spacing: 0.08em;
+  text-shadow:
+    2px 2px 0px #1a0b05,
+    0px 0px 10px rgba(255, 240, 210, 0.35);
+  display: flex;
+  align-items: center;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.logo:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+/* 手描きロゴ画像（<img src="images/logo.png">）を入れたときのサイズ調整 */
+.logo img {
+  height: 55px;
+  width: auto;
+  display: block;
+}
+
+/* --- カートボタン --- */
+.cart-btn {
+  background-color: #b83b27;
+  color: #fff9f0;
+  border: 2px solid #e6b450;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-family: "Shippori Mincho", serif;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s;
+}
+
+.cart-btn:hover {
+  background-color: #962c1b;
+  transform: translateY(-2px);
+}
+
+/* --- 共通ボタン（コメダ風の琥珀色立体ボタン） --- */
+.btn {
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-family: "Shippori Mincho", serif;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #e89b25 0%, #c97a10 100%);
+  border: 1px solid #9e5c05;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 3px 0 #8a4f04;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #f2a730 0%, #d68415 100%);
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #8a4f04;
+}
+
+.btn-secondary {
+  background-color: #ede4d7;
+  border: 1px solid #b5a491;
+  color: #3e1f14;
+  margin-top: 12px;
+}
+
+.btn-secondary:hover {
+  background-color: #e0d3c1;
+}
+
+/* --- メインビジュアル（まほろばニュースの上の看板画像） --- */
+.hero-split-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 左右均等に2分割 */
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.hero-split-item {
+  position: relative;
+  height: 600px; /* ★ 9:16をやめて高さを制限（お好みで380px〜480pxで調整可） */
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #e6b450;
+  box-shadow: 0 10px 25px rgba(58, 30, 18, 0.22);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.hero-left {
+  border-color: #00882d; /* クリスマスグリーン */
+}
+
+.hero-right {
+  border-color: #b83b27; /* クリスマスレッド */
+}
+
+.hero-split-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: contrast(1.05) saturate(1.1);
+  transition: transform 0.5s ease;
+}
+
+.hero-split-item:hover img {
+  transform: scale(1.04);
+}
+
+.hero-split-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(58, 30, 18, 0.3);
+}
+
+.hero-split-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px 22px 14px; /* ★ 下の余白を詰めてラベルタグを画像の端に近づける */
+  background: linear-gradient(
+    180deg,
+    rgba(26, 11, 5, 0) 45%,
+    rgba(26, 11, 5, 0.85) 100%
+  );
+  color: #fff9f0;
+}
+
+.hero-right .hero-split-caption {
+  background: linear-gradient(
+    180deg,
+    rgba(50, 10, 10, 0) 45%,
+    rgba(45, 8, 8, 0.88) 100%
+  );
+}
+
+.hero-split-serif {
+  font-family: "Yuji Boku", serif;
+  font-size: 2.1rem;
+  font-weight: normal;
+  line-height: 1.3;
+  margin: 0 0 10px 0; /* ★ セリフと下のラベルタグの隙間 */
+  letter-spacing: 0.1em;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.hero-split-tag {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: #0e532b; /* 左：深い緑 */
+  color: #fff9f0;
+  border: 1px solid #e6b450;
+  font-size: 0.85rem;
+  font-weight: bold;
+  padding: 4px 12px;
+  border-radius: 4px;
+  margin-bottom: 0; /* ★ 下余白をなくして画像の端ギリギリに配置 */
+  letter-spacing: 0.1em;
+}
+
+/* 右側のラベルタグも赤に合わせる場合（緑のままが良ければこの3行は消してOK） */
+.hero-right .hero-split-tag {
+  background-color: #ff22009c;
+}
+
+@media (max-width: 600px) {
+  .hero-split-banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px; /* ★ ここを小さくする（元は 40px や 50px でした） */
+  }
+
+  .hero-split-item {
+    height: 260px; /* スマホ時の高さ */
+  }
+  .hero-split-caption {
+    padding: 14px 12px 10px;
+  }
+  .hero-split-tag {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    margin-bottom: 0;
+  }
+  .hero-split-serif {
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+  }
+}
+
+.hero-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.05) saturate(1.1);
+}
+
+.hero-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 40px 30px 25px;
+  background: linear-gradient(transparent, rgba(26, 11, 5, 0.85));
+  color: #fff9f0;
+}
+
+.hero-sub {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: #f3c669;
+  letter-spacing: 0.1em;
+}
+
+.hero-title {
+  font-family: "Yuji Boku", serif;
+  font-size: 2.2rem;
+  font-weight: normal;
+  margin: 0;
+  letter-spacing: 0.12em;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* --- お知らせ・スケジュール（まほろばニュース） --- */
+/* --- まほろばニュース（左へページめくりスライドショー） --- */
+/* --- まほろばニュース（右へ自動スライドする画像カード） --- */
+/* --- まほろばニュース（見出し＆点線は残し、上下の空白をギュッと敷き詰めた版） --- */
+.news-section {
+  background: #fffdf9;
+  border: 2px solid #dfd3c3;
+  border-radius: 10px;
+  padding: 10px 18px 10px; /* ★ 外枠の上下パディングを最小限に敷き詰める */
+  margin-top: -9px; /* ★ 上の2つの画像との隙間も詰める（調整可） */
+  margin-bottom: 35px;
+  box-shadow: 0 6px 15px rgba(58, 30, 18, 0.08);
+  position: relative;
+  z-index: 5;
+}
+
+.news-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 6px; /* ★ 見出し文字と点線の間の余白を詰める */
+  margin-bottom: 8px; /* ★ 点線と下のスライドショーの間の余白を詰める */
+  border-bottom: 1px dashed #cbbba8; /* 横の点線 */
+}
+
+.news-header {
+  font-family: "Yuji Boku", serif;
+  font-size: 1.35rem; /* ★ 見出しの高さも少しコンパクトに調整 */
+  font-weight: normal;
+  color: #3e1f14;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.news-nav-btn {
+  background-color: #f4ece1;
+  border: 1px solid #b5a491;
+  color: #3e1f14;
+  width: 28px; /* ★ ボタンも少しスリムにして上下幅を節約 */
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.news-nav-btn:hover {
+  background-color: #b83b27;
+  color: #fff9f0;
+  border-color: #b83b27;
+}
+
+/* スライドの外枠（選択時の金枠が切れない最小限の4pxだけ確保） */
+.news-slider-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 4px 4px; /* ★ 上下8pxから4pxへさらに敷き詰め */
+}
+
+/* 横に並ぶスライドの列 */
+.news-slider-track {
+  display: flex;
+  gap: 18px;
+  will-change: transform;
+}
+
+/* 1枚ごとのニュース画像カード */
+/* 1枚ごとのニュース画像カード（基本状態） */
+.news-slide-card {
+  flex: 0 0 calc((100% - 36px) / 2.4); /* 2.4枚見えの絶妙な幅 */
+  background: #fff;
+  border: 2px solid #dfd3c3;
+  border-radius: 8px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #2b1810;
+  opacity: 0.78; /* 選択されていないカードは少し落ち着かせる */
+  box-shadow: 0 4px 10px rgba(58, 30, 18, 0.08);
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease,
+    border-color 0.45s ease,
+    opacity 0.45s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ★ 選択中のカード：縁（フチ）を黄金＆赤茶で強調し、浮かび上がらせる */
+.news-slide-card.is-selected {
+  opacity: 1;
+  border-color: #b83b27; /* 鮮やかな朱赤の縁取り */
+  box-shadow:
+    0 0 0 3px #e6b450,
+    0 10px 22px rgba(184, 59, 39, 0.28); /* 外側に金色の光沢枠＋深い影 */
+  transform: translateY(-4px) scale(1.015);
+  z-index: 2;
+}
+
+/* 選択中のカードはタイトルも赤茶に強調 */
+.news-slide-card.is-selected .news-slide-title {
+  color: #b83b27;
+}
+
+.news-slide-card:hover {
+  opacity: 1;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(58, 30, 18, 0.16);
+}
+
+.news-slide-img {
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  border-bottom: 2px solid #e6b450;
+}
+
+.news-slide-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.news-slide-card:hover .news-slide-img img {
+  transform: scale(1.06);
+}
+
+.news-slide-body {
+  padding: 12px 14px;
+  flex: 1;
+}
+
+.news-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.news-date {
+  font-size: 0.82rem;
+  color: #6e574b;
+  font-weight: bold;
+}
+
+.news-badge {
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 2px 7px;
+  border-radius: 4px;
+  color: #fff;
+}
+
+.badge-new {
+  background-color: #b83b27;
+}
+.badge-event {
+  background-color: #d9822b;
+}
+.badge-info {
+  background-color: #5c4033;
+}
+
+.news-slide-title {
+  font-size: 0.92rem;
+  font-weight: bold;
+  line-height: 1.45;
+  margin: 0;
+  color: #2b1810;
+}
+
+.news-slide-card:hover .news-slide-title {
+  color: #b83b27;
+}
+
+/* タブレット・スマホ表示時のカード枚数調整 */
+@media (max-width: 850px) {
+  .news-slide-card {
+    flex: 0 0 calc((100% - 18px) / 2); /* タブレットは2枚並び */
+  }
+}
+
+@media (max-width: 550px) {
+  .news-slide-card {
+    flex: 0 0 85%; /* スマホは1枚＋次のカードが少し見える幅 */
+  }
+}
+
+/* --- 商品一覧（メニューブック風のカードデザイン） --- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.product-card {
+  background: #fffdf9;
+  border: 1px solid #dfd3c3;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(58, 30, 18, 0.1);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(58, 30, 18, 0.18);
+}
+
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  cursor: pointer;
+  filter: contrast(1.06) saturate(1.15);
+  border-bottom: 3px solid #e6b450;
+}
+
+.product-info {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 0 0 10px;
+  cursor: pointer;
+  color: #2b1810;
+  line-height: 1.4;
+}
+
+.product-title:hover {
+  color: #b83b27;
+}
+
+.product-price {
+  font-size: 1.35rem;
+  color: #b83b27;
+  font-weight: bold;
+  margin: 0 0 16px;
+}
+
+/* --- 商品詳細ページ --- */
+.detail-container {
+  background: #fffdf9;
+  padding: 35px;
+  border-radius: 12px;
+  border: 2px solid #dfd3c3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px;
+  box-shadow: 0 8px 20px rgba(58, 30, 18, 0.1);
+}
+
+.detail-container img {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 8px;
+  object-fit: cover;
+  filter: contrast(1.06) saturate(1.15);
+  border: 3px solid #e6b450;
+}
+
+.detail-info {
+  flex: 1;
+  min-width: 280px;
+}
+
+.detail-info h2 {
+  font-family: "Yuji Boku", serif;
+  font-size: 1.8rem;
+  margin-top: 0;
+  color: #2b1810;
+  border-bottom: 1px dashed #b5a491;
+  padding-bottom: 12px;
+}
+
+.detail-price {
+  font-size: 1.8rem;
+  color: #b83b27;
+  font-weight: bold;
+}
+
+.detail-tax {
+  font-size: 0.95rem;
+  color: #6e574b;
+  font-weight: normal;
+}
+
+.detail-desc {
+  line-height: 1.8;
+  color: #3e271d;
+  margin: 22px 0;
+  font-size: 1.05rem;
+}
+
+/* --- カート画面 --- */
+.cart-container {
+  background: #fffdf9;
+  padding: 30px;
+  border-radius: 12px;
+  border: 2px solid #dfd3c3;
+  box-shadow: 0 8px 20px rgba(58, 30, 18, 0.1);
+}
+.cart-btn {
+  background-color: #e7aa00; /* ★ ここが今の赤茶色！好きな色に変える */
+  color: #fff9f0; /* 文字色 */
+  border: 2px solid #d18b00; /* 枠線の色（黄金色） */
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-family: "Shippori Mincho", serif;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(255, 255, 255, 0.3);
+  transition: all 0.2s;
+}
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed #cbbba8;
+  padding: 18px 0;
+}
+
+.cart-item-left {
+  display: flex;
+  align-items: center;
+}
+
+.cart-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-right: 18px;
+  border: 1px solid #dfd3c3;
+}
+
+.cart-item-right {
+  text-align: right;
+}
+
+.cart-total {
+  text-align: right;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ff5036;
+  margin-top: 25px;
+}
+
+.cart-actions {
+  max-width: 320px;
+  margin-left: auto;
+  margin-top: 25px;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #942c2c;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  margin-top: 6px;
+  font-family: "Shippori Mincho", serif;
+}
+
+/* --- 店舗アクセス・地図（全体を70%サイズに収縮＆枠線を地図に密着） --- */
+.access-section .section-title {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+}
+
+.access-card {
+  background: #fffdf9;
+  border: 2px solid #dfd3c3;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  box-shadow: 0 8px 20px rgba(58, 30, 18, 0.1);
+}
+
+.access-info {
+  flex: 1;
+  min-width: 220px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.access-info h3 {
+  font-family: "Yuji Boku", serif;
+  font-size: 1.35rem;
+  color: #2b1810;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.map-wrapper {
+  flex: 1.2;
+  min-width: 240px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 3px solid #e6b450;
+  line-height: 0;
+}
+
+.map-wrapper iframe {
+  width: 100% !important;
+  height: 240px;
+  display: block;
+  border: none;
+}
+
+/* --- 商品詳細ページのオプション選択エリア（コーヒー豆用） --- */
+.product-options {
+  background-color: #f7efe4;
+  border: 1px solid #dfd3c3;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 22px;
+}
+
+.option-group {
+  margin-bottom: 14px;
+}
+
+.option-group:last-child {
+  margin-bottom: 0;
+}
+
+.option-group label {
+  display: block;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #3e1f14;
+  margin-bottom: 6px;
+}
+
+.option-select {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.95rem;
+  color: #2b1810;
+  background-color: #fffdf9;
+  border: 1px solid #b5a491;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.option-select:focus {
+  outline: none;
+  border-color: #b83b27;
+  box-shadow: 0 0 0 2px rgba(184, 59, 39, 0.2);
+}
+
+.cart-item-options {
+  font-size: 0.85rem;
+  color: #6e574b;
+  background-color: #f4ece1;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin: 4px 0;
+  display: inline-block;
+}
+
+/* --- スライドショーの動き --- */
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+  pointer-events: none;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.05) saturate(1.1);
+}
+
+/* --- 上からミルクをコーヒーに落とした画面切り替えエフェクト --- */
+/* --- 上からミルクをコーヒーに落とした画面切り替えエフェクト（繊細なミルクの筋） --- */
+/* --- 画面切り替え：薄く茶色から濃くなり、上から元に戻るエフェクト --- */
+/* --- 画面切り替え：濃い茶色から、下に下がりながら徐々にミルク色に白くなるエフェクト --- */
+/* --- 画面切り替え：上が白・下が茶色のグラデーションで、止まらずなめらかに下がるエフェクト --- */
+/* --- 画面切り替えエフェクト（前半：濃い茶色 → 後半：上が白・下が茶色で下に引く） --- */
+/* --- 画面切り替え：グラデーションの茶色にじわっと染まって戻るだけのエフェクト --- */
+.coffee-fade-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  /* 上から下へ深くなる上品なコーヒーブラウンのグラデーション */
+  background: linear-gradient(180deg, #44261b 100%);
+}
+
+.coffee-fade-overlay.active {
+  animation: simpleCoffeeGradientFade 1.4s ease-in-out forwards;
+}
+
+@keyframes simpleCoffeeGradientFade {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.96; /* グラデーションの茶色にじわっと染まる */
+  }
+  100% {
+    opacity: 0; /* そのまま透明に戻って次の画面が現れる */
+  }
+}
+/* =========================================
+   スマホ表示（画面幅 600px以下）の最適化
+   ========================================= */
+@media (max-width: 600px) {
+  /* 1. 全体の左右余白を少し詰めて画面を広く使う */
+  .container {
+    margin: 20px auto;
+    padding: 0 12px;
+  }
+
+  /* 2. ヘッダーのロゴとカートボタンが1行で綺麗に収まるように縮小 */
+  .site-header {
+    padding: 12px 14px;
+  }
+  .logo {
+    font-size: 1.55rem;
+    gap: 4px;
+  }
+  .logo-sub {
+    font-size: 0.9rem;
+  }
+  .cart-btn {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  /* 3. トップの2枚並びバナー：高さをスマホ向けに調整し、セリフの文字サイズを最適化 */
+  .hero-split-banner {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .hero-split-item {
+    height: 250px;
+  }
+  .hero-split-caption {
+    padding: 12px 10px 10px;
+  }
+  .hero-split-serif {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+  }
+  .hero-split-tag {
+    font-size: 0.68rem;
+    padding: 2px 7px;
+  }
+
+  /* 4. まほろばニュース：スマホでは「1.3枚見え」にして読みやすさとスライド感を両立 */
+  .news-section {
+    padding: 10px 12px;
+    margin-bottom: 28px;
+  }
+  .news-header {
+    font-size: 1.1rem;
+  }
+  .news-slide-card {
+    flex: 0 0 76%; /* スマホは1枚＋次のカードが少し見える幅（約1.3枚）にする */
+  }
+  .news-slide-img {
+    height: 125px;
+  }
+
+  /* 5. 見出し・商品詳細・カートのスマホ調整 */
+  .section-title {
+    font-size: 1.65rem;
+    margin-bottom: 22px;
+  }
+  .detail-container {
+    padding: 20px 16px;
+    gap: 20px;
+  }
+  .cart-container {
+    padding: 20px 14px;
+  }
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .cart-item-right {
+    width: 100%;
+    text-align: right;
+  }
+  .cart-actions {
+    max-width: 100%;
+  }
+}

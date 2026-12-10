@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>まほろばCAFE | オンラインストア</title>
+    <!-- おしゃれなレトロモダン＆毛筆フォントの読み込み -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- CSSの読み込み -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 画面切り替えエフェクト用の幕 -->
+    <div id="coffee-overlay" class="coffee-fade-overlay"></div>
+
+    <!-- ヘッダー -->
+    <header class="site-header">
+        <h1 class="logo" onclick="showPage('list')">まほろば<span class="logo-sub">CAFE</span></h1>
+        <button class="cart-btn" onclick="showPage('cart')">
+        購入履歴 (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <main class="container page-transition">
+        <!-- 1. 商品一覧画面 -->
+        <section id="page-list">
+            <!-- 2枚並び比較ヒーローバナー -->
+            <div class="hero-split-banner">
+                <!-- 左側：ベージュのクリスマス限定商品 -->
+                <div class="hero-split-item hero-left">
+                    <img src="images/クリスマスの贅沢チョコレートケーキ.png" alt="クリスマス限定ベージュ商品">
+                    <div class="hero-split-caption">
+                        <h2 class="hero-split-serif">あなたは<br>ベージュ商品？</h2>
+                        <span class="hero-split-tag">クリスマス限定</span>
+                    </div>
+                </div>
+
+                <!-- 右側：赤色のオリジナル商品 -->
+                <div class="hero-split-item hero-right">
+                    <img src="images/苺のクリスマスショートケーキ.png" alt="赤色のオリジナル商品">
+                    <div class="hero-split-caption">
+                        <h2 class="hero-split-serif">それとも<br>オリジナル？</h2>
+                        <span class="hero-split-tag">定番の逸品</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2つの画像の下：選択枠が右へ移動しながらスライドする「まほろばニュース」 -->
+            <div class="news-section">
+                <div class="news-header-row">
+                    <h2 class="news-header">まほろばニュース（お知らせ・イベント）</h2>
+                    <div class="news-controls">
+                        <button type="button" class="news-nav-btn" aria-label="右へ進む">→</button>
+                    </div>
+                </div>
+                <!-- スライドの表示枠 -->
+                <div class="news-slider-viewport">
+                    <div class="news-slider-track" id="news-track">
+                        <!-- 1つ目のニュース -->
+                        <a href="event-matcha.html" class="news-slide-card">
+                            <div class="news-slide-img">
+                                <img src="images/ダウンロード.jpg" alt="濃厚宇治抹茶のテリーヌショコラ">
+                            </div>
+                            <div class="news-slide-body">
+                                <div class="news-meta">
+                                    <span class="news-date">2026.01.31</span>
+                                    <span class="news-badge badge-new">新発売</span>
+                                </div>
+                                <p class="news-slide-title">「濃厚宇治抹茶のテリーヌショコラ」がオンラインストアで発売されました！</p>
+                            </div>
+                        </a>
+
+                        <!-- 2つ目のニュース -->
+                        <a href="event-valentine.html" class="news-slide-card">
+                            <div class="news-slide-img">
+                                <img src="images/image_49644b45.jpeg" alt="バレンタイン限定ブレンド豆">
+                            </div>
+                            <div class="news-slide-body">
+                                <div class="news-meta">
+                                    <span class="news-date">2026.02.10</span>
+                                    <span class="news-badge badge-event">イベント</span>
+                                </div>
+                                <p class="news-slide-title">バレンタイン限定！自家焙煎ブレンド豆のギフトラッピング無料キャンペーン開催中</p>
+                            </div>
+                        </a>
+
+                        <!-- 3つ目のニュース -->
+                        <a href="event-holiday.html" class="news-slide-card">
+                            <div class="news-slide-img">
+                                <img src="images/store.jpg" alt="店舗外観・営業スケジュール">
+                            </div>
+                            <div class="news-slide-body">
+                                <div class="news-meta">
+                                    <span class="news-date">2026.02.25</span>
+                                    <span class="news-badge badge-info">店舗情報</span>
+                                </div>
+                                <p class="news-slide-title">3月の営業スケジュールと臨時休業日のお知らせ</p>
+                            </div>
+                        </a>
+
+                        <!-- 4つ目のニュース -->
+                        <a href="event-strawberry.html" class="news-slide-card">
+                            <div class="news-slide-img">
+                                <img src="images/image_76732208.jpeg" alt="春限定スイーツ">
+                            </div>
+                            <div class="news-slide-body">
+                                <div class="news-meta">
+                                    <span class="news-date">2026.03.15</span>
+                                    <span class="news-badge badge-new">新発売</span>
+                                </div>
+                                <p class="news-slide-title">イチゴを贅沢に盛り込んだ春限定スイーツが登場！🌸</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ★ 消えていた「オンラインメニュー」を復活 ★ -->
+            <h2 class="section-title">オンラインメニュー</h2>
+            <div id="product-grid" class="product-grid"></div>
+        </section>
+
+        <!-- ★ 消えていた「2. 商品詳細画面」を復活 ★ -->
+        <section id="page-detail" class="hidden">
+            <div id="detail-content" class="detail-container"></div>
+        </section>
+
+        <!-- 3. カート画面 -->
+        <section id="page-cart" class="hidden">
+            <div class="cart-container">
+                <h2 class="section-title">ショッピングカート</h2>
+                <div id="cart-items"></div>
+                <div id="cart-total" class="cart-total"></div>
+                <div class="cart-actions">
+                    <button class="btn btn-primary" onclick="checkout()">レジに進む（注文確定）</button>
+                    <button class="btn btn-secondary" onclick="showPage('list')">買い物を続ける</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <!-- 店舗アクセス・地図エリア -->
+        <section class="access-section">
+            <h3 class="section-title">店舗のご案内</h3>
+            <div class="access-card">
+                <div class="access-info">
+                    <h3>まほろばCAFE 本店</h3>
+                    <p>〒630-0000 奈良県〇〇市〇〇町1-2-3</p>
+                    <p>営業時間：8:00 〜 19:00（定休日：水曜日）</p>
+                    <p>※オンラインストアの商品は店頭でもお受け取りいただけます。</p>
+                </div>
+                <div class="map-wrapper">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1166.2000413484016!2d135.78322259494684!3d34.572730707062206!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60013184c8eeac3d%3A0xa6c8f0cff7705c85!2z5aWI6Imv55yM56uL6auY562J5oqA6KGT5bCC6ZaA5qCh!5e1!3m2!1sja!2sjp!4v1794796632821!5m2!1sja!2sjp"
+                        width="100%" height="260" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+            </div>
+        </section>
+    </footer>
+
+    <!-- JavaScriptの読み込み -->
+    <script src="script.js"></script>
+</body>
+
+</html>
