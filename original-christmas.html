@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>定番のオリジナル商品 | まほろばCAFE</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- ヘッダー（クリックでトップへ戻る） -->
+    <header class="site-header">
+        <h1 class="logo" onclick="location.href='index.html'">
+            まほろば<span class="logo-sub">CAFE</span>
+        </h1>
+        <button class="cart-btn" onclick="location.href='index.html'">
+            ← ストアトップへ戻る
+        </button>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">定番の逸品・オリジナルクリスマス</h2>
+
+        <div class="detail-container">
+            <img src="images/苺のクリスマスショートケーキ.png" alt="苺のクリスマスショートケーキ" />
+            <div class="detail-info">
+                <span class="hero-split-tag" style="background-color: #b83b27; margin-bottom: 12px;">創業以来の定番</span>
+                <h2>苺のクリスマスショートケーキ</h2>
+                <div class="detail-price">
+                    ¥3,600 <span class="detail-tax">(税込)</span>
+                </div>
+                <p class="detail-desc">
+                    創業以来愛され続ける、王道の「赤」のクリスマスケーキ。<br /><br />
+                    奈良県産の甘酸っぱい旬の苺をふんだんに使用し、北海道産純生クリームと、きめ細かく焼き上げたふわふわのスポンジで丁寧に仕上げました。ご家族皆さまの笑顔が集まる聖夜にぴったりの逸品です。
+                </p>
+                <p style="font-size: 0.9rem; color: #6e574b; margin-bottom: 20px;">
+                    ※ご予約期間：2026年12月20日まで（店頭受取専用）
+                </p>
+                <button class="btn btn-primary" onclick="alert('オリジナル商品のご予約ページへ進みます（準備中）')">
+                    オリジナル商品を予約する
+                </button>
+                <button class="btn btn-secondary" onclick="location.href='index.html'">
+                    ← オンラインストアに戻る
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <section class="access-section" style="max-width: 1050px; margin: 0 auto 40px; padding: 0 20px;">
+            <div class="access-card">
+                <div class="access-info">
+                    <h3>まほろばCAFE 本店</h3>
+                    <p>〒630-0000 奈良県〇〇市〇〇町1-2-3</p>
+                    <p>営業時間：8:00 〜 19:00（定休日：水曜日）</p>
+                </div>
+            </div>
+        </section>
+    </footer>
+</body>
+<script>
+    <!-- 例：beige-christmas.html の予約ボタン -->
+    <button class="btn btn-primary" onclick="showToast('限定商品のご予約を承りました！')">
+        限定商品を予約する
+    </button>
+
+</script>
+</html>

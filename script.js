@@ -22,7 +22,7 @@ const products = [
     price: 1980,
     image: "images/ダウンロード (1).jpg",
     description:
-      "温かみのある美濃焼の陶器マグカップ。毎日のコーヒータイムに寄り添うシンプルなデザインです。",
+      "温かみのある赤膚焼の陶器マグカップ。毎日のコーヒータイムに寄り添うシンプルなデザインです。",
   },
   {
     id: 4,
@@ -45,7 +45,7 @@ const products = [
     price: 980,
     image: "images/65fbee52d5fd7.jpg",
     description:
-      "取れたてのフィナンシェでこの価格！ぜひ当店の珈琲と一緒にお楽しみください！",
+      "奈良の字卵を使ったフィナンシェ！ぜひ当店の珈琲と一緒にお楽しみください！",
   },
 ];
 
@@ -132,7 +132,7 @@ function addToCart(productId) {
     cart.push({ ...product, quantity: 1 });
   }
   saveCart();
-  alert("カートに商品を追加しました！");
+  showToast("カートに商品を追加しました！");
 }
 
 // --- カート画面の描画 ---
@@ -192,7 +192,7 @@ function updateCartBadge() {
 
 function checkout() {
   if (cart.length === 0) return alert("カートが空です。");
-  alert("ご注文ありがとうございます！注文が確定しました。");
+  showToast("ご注文ありがとうございます！注文が確定しました。");
   cart = [];
   saveCart();
   showPage("list");
@@ -317,3 +317,28 @@ window.addEventListener("scroll", () => {
   }
 });
 
+// --- OKボタン不要！自動で流れて薄くなる通知を出す関数 ---
+// --- OKボタン不要！自動で流れて薄くなる通知（連続押し時は1つに上書き） ---
+function showToast(message) {
+  let container = document.querySelector(".toast-container");
+  if (!container) {
+    container = document.createElement("div");
+    container.className = "toast-container";
+    document.body.appendChild(container);
+  }
+
+  // ★ すでに表示中の通知があれば即座に消して、下に連ならないようにする
+  container.innerHTML = "";
+
+  const toast = document.createElement("div");
+  toast.className = "cafe-toast";
+  toast.textContent = message;
+  container.appendChild(toast);
+
+  // アニメーション終了後（3.2秒後）にHTML要素を削除
+  setTimeout(() => {
+    if (toast.parentNode === container) {
+      toast.remove();
+    }
+  }, 3200);
+}

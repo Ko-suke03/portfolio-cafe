@@ -85,7 +85,7 @@ body {
 .cart-btn {
   background-color: #b83b27;
   color: #fff9f0;
-  border: 2px solid #e6b450;
+  border: 2px solid #ffb31c;
   padding: 10px 20px;
   border-radius: 6px;
   font-family: "Shippori Mincho", serif;
@@ -115,17 +115,17 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, #e89b25 0%, #c97a10 100%);
-  border: 1px solid #9e5c05;
-  color: #fff;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-  box-shadow: 0 3px 0 #8a4f04;
+  background-color: #b14100;
+  border: 1px solid #6b2217;
+  color: #fff9f0;
+  text-shadow: none;
+  box-shadow: 0 3px 0 #54180f;
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, #f2a730 0%, #d68415 100%);
+  background-color: #8a3200; /* ★ linear-gradient をやめて単色にする */
   transform: translateY(1px);
-  box-shadow: 0 2px 0 #8a4f04;
+  box-shadow: 0 2px 0 #54180f;
 }
 
 .btn-secondary {
@@ -519,7 +519,7 @@ body {
   object-fit: cover;
   cursor: pointer;
   filter: contrast(1.06) saturate(1.15);
-  border-bottom: 3px solid #e6b450;
+  border-bottom: 3px solid #8b3a04;
 }
 
 .product-info {
@@ -1045,5 +1045,99 @@ body.dark-menu-mode .access-section .section-title {
     padding: 55px 12px 75px;
     /* ★ スマホ時も上だけ斜め（24px）、下は水平（100%）にする */
     clip-path: polygon(0 24px, 100% 0, 100% 100%, 0 100%);
+  }
+}
+/* --- ヒーローバナーをリンク（<a>）にしたときの調整 --- */
+a.hero-split-item {
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hero-split-tag::after {
+  content: " ＞";
+  font-size: 0.75rem;
+}
+/* --- 自動で流れて薄くなって消える通知エフェクト（トースト通知） --- */
+/* --- 自動で流れて薄くなる通知エフェクト（画面上部・中央表示） --- */
+.toast-container {
+  position: fixed;
+  top: 90px; /* PC時のヘッダーのすぐ下 */
+  left: 50%;
+  transform: translateX(-50%); /* ★ 画面の横幅のど真ん中に配置 */
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 90%;
+  max-width: 420px;
+  pointer-events: none;
+}
+
+.cafe-toast {
+  background: linear-gradient(135deg, #3a2015 0%, #23120b 100%);
+  color: #fff9f0;
+  border: 2px solid #e6b450;
+  border-radius: 8px;
+  padding: 14px 24px;
+  font-family: "Shippori Mincho", serif;
+  font-size: 0.98rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+
+  /* ★ 下からスッと浮き上がり、数秒後に上へ流れながら薄くなって消える */
+  animation: toastCenterSlideAndFade 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cafe-toast::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background-color: #e6b450;
+  color: #23120b;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+@keyframes toastCenterSlideAndFade {
+  0% {
+    opacity: 0;
+    transform: translateY(-15px) scale(0.95); /* 上からスッと降りてくる */
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1); /* 真ん中の位置でピタッと止まる */
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(0); /* しっかり読める時間 */
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-15px); /* 上へ流れながら薄くなって消える */
+  }
+}
+
+/* スマホ表示時はヘッダーの高さに合わせて位置だけ微調整 */
+@media (max-width: 600px) {
+  .toast-container {
+    top: 68px;
+  }
+  .cafe-toast {
+    font-size: 0.88rem;
+    padding: 11px 16px;
   }
 }
