@@ -848,7 +848,7 @@ body {
     padding: 0 12px;
   }
 
- .site-header {
+  .site-header {
     padding: 10px 14px;
   }
   .logo {
@@ -877,7 +877,8 @@ body {
     padding: 14px 10px 12px;
   }
   .hero-split-serif {
-    font-size: 1.2rem;
+    font-family: "Cinzel", "Kaisei Decol", serif;
+    font-size: 1rem;
     margin-bottom: 6px;
   }
   .hero-split-tag {
@@ -982,43 +983,67 @@ body {
   }
 }
 /* --- オンラインメニュー専用：焦げ茶色の背景エリア --- */
+/* --- オンラインメニュー専用：斜めに入る焦げ茶色の背景エリア --- */
+/* --- 上部エリア（バナー＋ニュース）をスクロール時に固定 --- */
+/* --- 1. 最初のコンテンツ（バナー＋ニュース）は固定せず普通にスクロール --- */
+/* --- 1. 上部エリア（最初は普通にスクロールし、トリガー位置でピタッと固定） --- */
+.top-sticky-area {
+  position: relative;
+  z-index: 1;
+}
+
+/* ニュースが真ん中に来た瞬間に発動する固定状態 */
+body.dark-menu-mode .top-sticky-area {
+  position: sticky;
+  /* ニュースが真ん中に来たときの画面位置をそのまま維持する */
+  top: var(--sticky-top, 0px);
+}
+
+/* --- 2. オンラインメニュー：斜めにカットされて上に巻き上がってくるエリア --- */
+/* --- 2. オンラインメニュー：上だけ斜めにカット、下は真っ直ぐにして裏を隠す --- */
 .online-menu-section {
-  background-color: #2b1810; /* 重厚な焦げ茶色（深煎りコーヒー色） */
-  border: 2px solid #8c583a;
-  border-radius: 14px;
-  padding: 35px 25px;
+  position: relative;
+  z-index: 10;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+
+  background: linear-gradient(135deg, #3a2015 0%, #23120b 100%);
+  padding: 85px max(20px, calc(50vw - 505px)) 110px;
+  margin-top: 180px; /* ★ 50px → 180px に増やして上に上がるタイミングを遅らせる */
   margin-bottom: 40px;
-  box-shadow: 0 10px 25px rgba(26, 11, 5, 0.25);
+
+  /* ★ 上だけ斜め（45px）、下は水平（100%）にする */
+  clip-path: polygon(0 45px, 100% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 -14px 24px rgba(0, 0, 0, 0.55));
 }
 
-/* 焦げ茶色の背景に映えるよう、見出しの文字色と二重線を明るく変更 */
 .online-menu-section .section-title {
-  color: #fff9f0;
-  border-bottom-color: #e6b450; /* 黄金色の二重線 */
-}
-
-/* スマホ表示時は内側の余白を少し詰める */
-@media (max-width: 600px) {
-  .online-menu-section {
-    padding: 22px 14px;
-    border-radius: 10px;
-  }
-}
-/* 背景色がなめらかに変わる設定 */
-body {
-  transition: background-color 0.6s ease;
-}
-
-/* オンラインメニューに入ったときの焦げ茶色モード */
-body.dark-menu-mode {
-  background-color: #2b1810;
-}
-
-/* 画面全体が焦げ茶色になったとき、見出しの文字だけ白くして読めるようにする */
-body.dark-menu-mode #page-list > .section-title,
-body.dark-menu-mode .access-section > .section-title {
   color: #fff9f0;
   border-bottom-color: #e6b450;
 }
 
+/* --- 3. 背景色の切り替え設定 --- */
+body {
+  overflow-x: clip;
+  transition: background-color 0.5s ease;
+}
 
+body.dark-menu-mode {
+  background-color: #23120b;
+}
+
+body.dark-menu-mode .access-section .section-title {
+  color: #fff9f0;
+  border-bottom-color: #e6b450;
+}
+
+/* --- スマホ表示（600px以下）の斜め角度・余白調整 --- */
+@media (max-width: 600px) {
+  .online-menu-section {
+    margin-top: 120px; /* ★ スマホ時も上がるタイミングを少し遅らせる */
+    padding: 55px 12px 75px;
+    /* ★ スマホ時も上だけ斜め（24px）、下は水平（100%）にする */
+    clip-path: polygon(0 24px, 100% 0, 100% 100%, 0 100%);
+  }
+}

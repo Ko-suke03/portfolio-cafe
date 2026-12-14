@@ -28,110 +28,115 @@
     <main class="container page-transition">
         <!-- 1. 商品一覧画面 -->
         <section id="page-list">
-            <!-- 2枚並び比較ヒーローバナー -->
-            <div class="hero-split-banner">
-                <!-- 左側：ベージュのクリスマス限定商品 -->
-                <div class="hero-split-item hero-left">
-                    <img src="images/クリスマスの贅沢チョコレートケーキ.png" alt="クリスマス限定ベージュ商品">
-                    <div class="hero-split-caption">
-                        <h2 class="hero-split-serif">あなたは<br>ベージュ商品？</h2>
-                        <span class="hero-split-tag">クリスマス限定</span>
+    
+            <!-- ★ 上部固定エリア（バナー＋ニュース） -->
+            <div class="top-sticky-area">
+                <!-- 2枚並び比較ヒーローバナー -->
+                <div class="hero-split-banner">
+                    <!-- 左側：ベージュのクリスマス限定商品 -->
+                    <div class="hero-split-item hero-left">
+                        <img src="images/クリスマスの贅沢チョコレートケーキ.png" alt="クリスマス限定ベージュ商品" />
+                        <div class="hero-split-caption">
+                            <h2 class="hero-split-serif">あなたは<br />ベージュ商品？</h2>
+                            <span class="hero-split-tag">クリスマス限定</span>
+                        </div>
+                    </div>
+    
+                    <!-- 右側：赤色のオリジナル商品 -->
+                    <div class="hero-split-item hero-right">
+                        <img src="images/苺のクリスマスショートケーキ.png" alt="赤色のオリジナル商品" />
+                        <div class="hero-split-caption">
+                            <h2 class="hero-split-serif">それとも<br />オリジナル？</h2>
+                            <span class="hero-split-tag">定番の逸品</span>
+                        </div>
                     </div>
                 </div>
-
-                <!-- 右側：赤色のオリジナル商品 -->
-                <div class="hero-split-item hero-right">
-                    <img src="images/苺のクリスマスショートケーキ.png" alt="赤色のオリジナル商品">
-                    <div class="hero-split-caption">
-                        <h2 class="hero-split-serif">それとも<br>オリジナル？</h2>
-                        <span class="hero-split-tag">定番の逸品</span>
+    
+                <!-- まほろばニュース -->
+                <div class="news-section">
+                    <div class="news-header-row">
+                        <h2 class="news-header">まほろばニュース（お知らせ・イベント）</h2>
+                        <div class="news-controls">
+                            <button type="button" class="news-nav-btn" aria-label="右へ進む">→</button>
+                        </div>
+                    </div>
+    
+                    <div class="news-slider-viewport">
+                        <div class="news-slider-track" id="news-track">
+                            <!-- 1つ目のニュース -->
+                            <a href="event-matcha.html" class="news-slide-card">
+                                <div class="news-slide-img">
+                                    <img src="images/ダウンロード.jpg" alt="濃厚宇治抹茶のテリーヌショコラ" />
+                                </div>
+                                <div class="news-slide-body">
+                                    <div class="news-meta">
+                                        <span class="news-date">2026.01.31</span>
+                                        <span class="news-badge badge-new">新発売</span>
+                                    </div>
+                                    <p class="news-slide-title">「濃厚宇治抹茶のテリーヌショコラ」がオンラインストアで発売されました！</p>
+                                </div>
+                            </a>
+    
+                            <!-- 2つ目のニュース -->
+                            <a href="event-valentine.html" class="news-slide-card">
+                                <div class="news-slide-img">
+                                    <img src="images/image_49644b45.jpeg" alt="バレンタイン限定ブレンド豆" />
+                                </div>
+                                <div class="news-slide-body">
+                                    <div class="news-meta">
+                                        <span class="news-date">2026.02.10</span>
+                                        <span class="news-badge badge-event">イベント</span>
+                                    </div>
+                                    <p class="news-slide-title">バレンタイン限定！自家焙煎ブレンド豆のギフトラッピング無料キャンペーン開催中</p>
+                                </div>
+                            </a>
+    
+                            <!-- 3つ目のニュース -->
+                            <a href="event-holiday.html" class="news-slide-card">
+                                <div class="news-slide-img">
+                                    <img src="images/store.jpg" alt="店舗外観・営業スケジュール" />
+                                </div>
+                                <div class="news-slide-body">
+                                    <div class="news-meta">
+                                        <span class="news-date">2026.02.25</span>
+                                        <span class="news-badge badge-info">店舗情報</span>
+                                    </div>
+                                    <p class="news-slide-title">3月の営業スケジュールと臨時休業日のお知らせ</p>
+                                </div>
+                            </a>
+    
+                            <!-- 4つ目のニュース -->
+                            <a href="event-strawberry.html" class="news-slide-card">
+                                <div class="news-slide-img">
+                                    <img src="images/image_76732208.jpeg" alt="春限定スイーツ" />
+                                </div>
+                                <div class="news-slide-body">
+                                    <div class="news-meta">
+                                        <span class="news-date">2026.03.15</span>
+                                        <span class="news-badge badge-new">新発売</span>
+                                    </div>
+                                    <p class="news-slide-title">イチゴを贅沢に盛り込んだ春限定スイーツが登場！🌸</p>
+                                </div>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <!-- 2つの画像の下：選択枠が右へ移動しながらスライドする「まほろばニュース」 -->
-            <div class="news-section">
-                <div class="news-header-row">
-                    <h2 class="news-header">まほろばニュース（お知らせ・イベント）</h2>
-                    <div class="news-controls">
-                        <button type="button" class="news-nav-btn" aria-label="右へ進む">→</button>
-                    </div>
-                </div>
-                <!-- スライドの表示枠 -->
-                <div class="news-slider-viewport">
-                    <div class="news-slider-track" id="news-track">
-                        <!-- 1つ目のニュース -->
-                        <a href="event-matcha.html" class="news-slide-card">
-                            <div class="news-slide-img">
-                                <img src="images/ダウンロード.jpg" alt="濃厚宇治抹茶のテリーヌショコラ">
-                            </div>
-                            <div class="news-slide-body">
-                                <div class="news-meta">
-                                    <span class="news-date">2026.01.31</span>
-                                    <span class="news-badge badge-new">新発売</span>
-                                </div>
-                                <p class="news-slide-title">「濃厚宇治抹茶のテリーヌショコラ」がオンラインストアで発売されました！</p>
-                            </div>
-                        </a>
-
-                        <!-- 2つ目のニュース -->
-                        <a href="event-valentine.html" class="news-slide-card">
-                            <div class="news-slide-img">
-                                <img src="images/image_49644b45.jpeg" alt="バレンタイン限定ブレンド豆">
-                            </div>
-                            <div class="news-slide-body">
-                                <div class="news-meta">
-                                    <span class="news-date">2026.02.10</span>
-                                    <span class="news-badge badge-event">イベント</span>
-                                </div>
-                                <p class="news-slide-title">バレンタイン限定！自家焙煎ブレンド豆のギフトラッピング無料キャンペーン開催中</p>
-                            </div>
-                        </a>
-
-                        <!-- 3つ目のニュース -->
-                        <a href="event-holiday.html" class="news-slide-card">
-                            <div class="news-slide-img">
-                                <img src="images/store.jpg" alt="店舗外観・営業スケジュール">
-                            </div>
-                            <div class="news-slide-body">
-                                <div class="news-meta">
-                                    <span class="news-date">2026.02.25</span>
-                                    <span class="news-badge badge-info">店舗情報</span>
-                                </div>
-                                <p class="news-slide-title">3月の営業スケジュールと臨時休業日のお知らせ</p>
-                            </div>
-                        </a>
-
-                        <!-- 4つ目のニュース -->
-                        <a href="event-strawberry.html" class="news-slide-card">
-                            <div class="news-slide-img">
-                                <img src="images/image_76732208.jpeg" alt="春限定スイーツ">
-                            </div>
-                            <div class="news-slide-body">
-                                <div class="news-meta">
-                                    <span class="news-date">2026.03.15</span>
-                                    <span class="news-badge badge-new">新発売</span>
-                                </div>
-                                <p class="news-slide-title">イチゴを贅沢に盛り込んだ春限定スイーツが登場！🌸</p>
-                            </div>
-                        </a>
-                    </div>
-                </div>
+            <!-- ★ 上部固定エリアここまで -->
+    
+            <!-- ★ オンラインメニューのセクション（斜め焦げ茶色） -->
+            <div class="online-menu-section">
+                <h2 class="section-title">オンラインメニュー</h2>
+                <div id="product-grid" class="product-grid"></div>
             </div>
-
-            <!-- ★ 消えていた「オンラインメニュー」を復活 ★ -->
-        <!-- オンラインメニューのセクション -->
-    <div class="online-menu-section">
-        <h2 class="section-title">オンラインメニュー</h2>
-        <div id="product-grid" class="product-grid"></div>
-    </div>
-
-
-        <!-- ★ 消えていた「2. 商品詳細画面」を復活 ★ -->
+    
+        </section>
+    
+        <!-- 2. 商品詳細画面 -->
         <section id="page-detail" class="hidden">
             <div id="detail-content" class="detail-container"></div>
         </section>
-
+    
         <!-- 3. カート画面 -->
         <section id="page-cart" class="hidden">
             <div class="cart-container">
@@ -145,6 +150,7 @@
             </div>
         </section>
     </main>
+
 
     <footer>
         <!-- 店舗アクセス・地図エリア -->

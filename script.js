@@ -276,19 +276,44 @@ allNewsTracks.forEach((track) => {
   }
 });
 // --- オンラインメニューまでスクロールしたら背景を焦げ茶色にする ---
+// --- オンラインメニュー（こげ茶エリア）に入った瞬間、背景全体もこげ茶にする ---
+// --- まほろばニュースが画面の真ん中に来たら、背景をこげ茶にして上部を固定＆オンラインメニューを巻き上げる ---
+let isLockedAtNews = false;
+
 window.addEventListener("scroll", () => {
-  const productGrid = document.getElementById("product-grid");
+  const newsSection = document.querySelector(".news-section");
+  const topArea = document.querySelector(".top-sticky-area");
   const pageList = document.getElementById("page-list");
-  if (!productGrid || pageList.classList.contains("hidden")) {
+
+  // 商品詳細やカート画面のときは解除
+  if (!newsSection || !topArea || pageList.classList.contains("hidden")) {
     document.body.classList.remove("dark-menu-mode");
+    isLockedAtNews = false;
     return;
   }
 
-  // 商品一覧の上端が画面の真ん中あたりまで来たら焦げ茶色にする
-  const rect = productGrid.getBoundingClientRect();
-  if (rect.top < window.innerHeight * 0.6) {
-    document.body.classList.add("dark-menu-mode");
+  const newsRect = newsSection.getBoundingClientRect();
+  // まほろばニュースの「真ん中（中心）」のY座標を計算
+  const newsCenterY = newsRect.top + newsRect.height / 2;
+  // 画面の高さの真ん中（50%の位置）
+  const screenCenterY = window.innerHeight * 0.5;
+
+  // ニュースの真ん中が画面の真ん中より上までスクロールされた瞬間
+  if (newsCenterY <= screenCenterY) {
+    if (!isLockedAtNews) {
+      // 固定する瞬間の topArea の位置を記録して、ガクッと動かずその場でピタッと止める
+      const currentTop = topArea.getBoundingClientRect().top;
+      topArea.style.setProperty("--sticky-top", `${currentTop}px`);
+      document.body.classList.add("dark-menu-mode");
+      isLockedAtNews = true;
+    }
   } else {
-    document.body.classList.remove("dark-menu-mode");
+    // 上にスクロールして戻ったら固定と背景色を解除
+    if (isLockedAtNews) {
+      document.body.classList.remove("dark-menu-mode");
+      topArea.style.removeProperty("--sticky-top");
+      isLockedAtNews = false;
+    }
   }
 });
+
