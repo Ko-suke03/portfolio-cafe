@@ -275,4 +275,20 @@ allNewsTracks.forEach((track) => {
     nextBtn.onclick = stepRight;
   }
 });
+// --- オンラインメニューまでスクロールしたら背景を焦げ茶色にする ---
+window.addEventListener("scroll", () => {
+  const productGrid = document.getElementById("product-grid");
+  const pageList = document.getElementById("page-list");
+  if (!productGrid || pageList.classList.contains("hidden")) {
+    document.body.classList.remove("dark-menu-mode");
+    return;
+  }
 
+  // 商品一覧の上端が画面の真ん中あたりまで来たら焦げ茶色にする
+  const rect = productGrid.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.6) {
+    document.body.classList.add("dark-menu-mode");
+  } else {
+    document.body.classList.remove("dark-menu-mode");
+  }
+});

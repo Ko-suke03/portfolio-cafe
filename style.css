@@ -7,7 +7,7 @@ body {
   font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
   margin: 0;
   padding: 0;
-  background-color: #f4ece1; /* 温かみのある生成り・クリーム色 */
+  background-color: #fcf2f2; /* 温かみのある生成り・クリーム色 */
   color: #2b1810; /* 濃いコーヒーブラウン */
   letter-spacing: 0.05em;
 }
@@ -844,13 +844,12 @@ body {
 @media (max-width: 600px) {
   /* 1. 全体の左右余白を少し詰めて画面を広く使う */
   .container {
-    margin: 20px auto;
+    margin: 16px auto;
     padding: 0 12px;
   }
 
-  /* 2. ヘッダーのロゴとカートボタンが1行で綺麗に収まるように縮小 */
-  .site-header {
-    padding: 12px 14px;
+ .site-header {
+    padding: 10px 14px;
   }
   .logo {
     font-size: 1.55rem;
@@ -864,46 +863,104 @@ body {
     font-size: 0.85rem;
   }
 
-  /* 3. トップの2枚並びバナー：高さをスマホ向けに調整し、セリフの文字サイズを最適化 */
+  /* 3. トップの2枚並びバナー：高さを大きくして存在感をアップ */
   .hero-split-banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
     margin-bottom: 12px;
   }
   .hero-split-item {
-    height: 250px;
+    height: 330px; /* ★ 250px → 330px に拡大 */
   }
   .hero-split-caption {
-    padding: 12px 10px 10px;
+    padding: 14px 10px 12px;
   }
   .hero-split-serif {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     margin-bottom: 6px;
   }
   .hero-split-tag {
-    font-size: 0.68rem;
-    padding: 2px 7px;
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    margin-bottom: 0;
   }
 
-  /* 4. まほろばニュース：スマホでは「1.3枚見え」にして読みやすさとスライド感を両立 */
+  /* 4. まほろばニュース：全体をコンパクトに縮小 */
   .news-section {
-    padding: 10px 12px;
-    margin-bottom: 28px;
+    padding: 8px 10px;
+    margin-bottom: 24px;
+  }
+  .news-header-row {
+    padding-bottom: 4px;
+    margin-bottom: 6px;
   }
   .news-header {
-    font-size: 1.1rem;
+    font-size: 0.98rem;
+  }
+  .news-nav-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 0.75rem;
+  }
+  .news-slider-track {
+    gap: 10px;
   }
   .news-slide-card {
-    flex: 0 0 76%; /* スマホは1枚＋次のカードが少し見える幅（約1.3枚）にする */
+    flex: 0 0 58%; /* ★ 76% → 58% に縮小（約1.7枚見えでコンパクトに） */
   }
   .news-slide-img {
-    height: 125px;
+    height: 85px; /* ★ 125px → 85px に縮小 */
+  }
+  .news-slide-body {
+    padding: 8px 10px;
+  }
+  .news-meta {
+    margin-bottom: 4px;
+    gap: 5px;
+  }
+  .news-date {
+    font-size: 0.7rem;
+  }
+  .news-badge {
+    font-size: 0.62rem;
+    padding: 1px 5px;
+  }
+  .news-slide-title {
+    font-size: 0.78rem;
+    line-height: 1.35;
   }
 
-  /* 5. 見出し・商品詳細・カートのスマホ調整 */
+  /* 5. オンラインメニュー：横2列並びにして1つあたりのサイズを小さく */
   .section-title {
-    font-size: 1.65rem;
-    margin-bottom: 22px;
+    font-size: 1.55rem;
+    margin-bottom: 18px;
   }
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr); /* ★ スマホでも2列表示にする */
+    gap: 12px;
+  }
+  .product-card img {
+    height: 130px; /* ★ 220px → 130px に縮小 */
+  }
+  .product-info {
+    padding: 12px 10px;
+  }
+  .product-title {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+  .product-price {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+  }
+  .product-card .btn {
+    padding: 8px 6px;
+    font-size: 0.8rem;
+  }
+
+  /* 6. 商品詳細・カートのスマホ調整 */
   .detail-container {
     padding: 20px 16px;
     gap: 20px;
@@ -924,3 +981,44 @@ body {
     max-width: 100%;
   }
 }
+/* --- オンラインメニュー専用：焦げ茶色の背景エリア --- */
+.online-menu-section {
+  background-color: #2b1810; /* 重厚な焦げ茶色（深煎りコーヒー色） */
+  border: 2px solid #8c583a;
+  border-radius: 14px;
+  padding: 35px 25px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 25px rgba(26, 11, 5, 0.25);
+}
+
+/* 焦げ茶色の背景に映えるよう、見出しの文字色と二重線を明るく変更 */
+.online-menu-section .section-title {
+  color: #fff9f0;
+  border-bottom-color: #e6b450; /* 黄金色の二重線 */
+}
+
+/* スマホ表示時は内側の余白を少し詰める */
+@media (max-width: 600px) {
+  .online-menu-section {
+    padding: 22px 14px;
+    border-radius: 10px;
+  }
+}
+/* 背景色がなめらかに変わる設定 */
+body {
+  transition: background-color 0.6s ease;
+}
+
+/* オンラインメニューに入ったときの焦げ茶色モード */
+body.dark-menu-mode {
+  background-color: #2b1810;
+}
+
+/* 画面全体が焦げ茶色になったとき、見出しの文字だけ白くして読めるようにする */
+body.dark-menu-mode #page-list > .section-title,
+body.dark-menu-mode .access-section > .section-title {
+  color: #fff9f0;
+  border-bottom-color: #e6b450;
+}
+
+
