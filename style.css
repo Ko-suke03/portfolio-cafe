@@ -1332,3 +1332,23 @@ a.hero-split-item {
     bottom: 18%;
   }
 }
+/* --- まほろばニュース：左右ボタン並び＆ドラッグ・スワイプ操作用 --- */
+.news-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.news-slider-track {
+  cursor: grab;
+  user-select: none; /* ドラッグ中に文字が青く選択されるのを防ぐ */
+  touch-action: pan-y; /* スマホで縦スクロールを邪魔せず横スワイプを検知する */
+}
+
+.news-slider-track:active {
+  cursor: grabbing;
+}
+
+.news-slide-card img {
+  pointer-events: none; /* 画像自体がドラッグされてゴーストが出るのを防ぐ */
+}

@@ -197,20 +197,28 @@ function checkout() {
   saveCart();
   showPage("list");
 }
-// --- まほろばニュース：選択枠が右へ移動しながらスライドする処理 ---
+
+// --- まほろばニュース：左右ボタン＆マウスドラッグ・スマホスワイプ対応 ---
 const allNewsTracks = document.querySelectorAll(".news-slider-track");
 
 allNewsTracks.forEach((track) => {
-  // 無限に右へ流せるよう、ニュースカードを2周分（8枚）用意しておく
+  // 無限に左右へループできるよう、ニュースカードを2周分（8枚）用意
   const initialCards = track.querySelectorAll(".news-slide-card");
   if (initialCards.length > 0 && initialCards.length <= 4) {
     track.innerHTML += track.innerHTML;
   }
 
   let isMoving = false;
-  let selectedPos = 0; // 現在強調しているカードの位置（0 = 左端、1 = 真ん中）
+  let selectedPos = 0;
 
-  // 指定した位置のカードに「縁強調クラス（is-selected）」をつける関数
+  // カード1枚分の幅＋隙間(gap)を自動計算（PCは18px、スマホは10pxに対応）
+  function getStepWidth() {
+    const cards = track.querySelectorAll(".news-slide-card");
+    if (cards.length === 0) return 0;
+    const gap = parseFloat(getComputedStyle(track).gap) || 18;
+    return cards[0].getBoundingClientRect().width + gap;
+  }
+
   function updateSelection() {
     const cards = track.querySelectorAll(".news-slide-card");
     cards.forEach((card, idx) => {
@@ -218,63 +226,184 @@ allNewsTracks.forEach((track) => {
     });
   }
 
-  // 最初は一番左（0番目）のカードを強調しておく
   updateSelection();
 
+  // ★ 右へ進む動き（→ボタン / 左へスワイプ時）
   function stepRight() {
     if (isMoving) return;
     const cards = track.querySelectorAll(".news-slide-card");
     if (cards.length <= 1) return;
 
-    // ステップ1：まだ左端（0番目）が選択されていたら、スライドせずに「右隣のカード（1番目）」へ選択枠を移動！
     if (selectedPos === 0) {
       selectedPos = 1;
       updateSelection();
       return;
     }
 
-    // ステップ2：すでに1番目（真ん中）が選択されていたら、右隣のカードへ選択を移しつつ全体をスライド！
     isMoving = true;
-    const cardWidth = cards[0].getBoundingClientRect().width + 18;
+    const stepWidth = getStepWidth();
 
-    // 左端のカードを右端（最後尾）へ回して左へスライドさせることで、選択が「右のカードへ進む」動きになる
-    track.style.transition = "transform 0.6s ease-in-out";
-    track.style.transform = `translateX(-${cardWidth}px)`;
+    track.style.transition = "transform 0.55s ease-in-out";
+    track.style.transform = `translateX(-${stepWidth}px)`;
 
-    // スライド中に次のカード（2番目）へ縁強調を移動
     selectedPos = 2;
     updateSelection();
 
     setTimeout(() => {
-      // アニメーション完了後、左端のカードを末尾へ移動して位置をリセット
       track.style.transition = "none";
       track.appendChild(cards[0]);
       track.style.transform = "translateX(0)";
-
-      // 配列が1つ左に詰まったので、強調位置も1番目に戻して維持
       selectedPos = 1;
       updateSelection();
-
       isMoving = false;
-    }, 600);
+    }, 550);
   }
 
-  // 2.8秒ごとに「選択が右へ移動 → スライド」を自動実行
+  // ★ 左へ戻る動き（←ボタン / 右へスワイプ時）
+  function stepLeft() {
+    if (isMoving) return;
+    const cards = track.querySelectorAll(".news-slide-card");
+    if (cards.length <= 1) return;
+
+    if (selectedPos > 1) {
+      selectedPos = 1;
+      updateSelection();
+      return;
+    }
+
+    isMoving = true;
+    const stepWidth = getStepWidth();
+
+    // 末尾のカードを先頭に持ってきて、瞬時に左へずらした状態から0へ戻す
+    track.style.transition = "none";
+    track.insertBefore(cards[cards.length - 1], cards[0]);
+    track.style.transform = `translateX(-${stepWidth}px)`;
+
+    // 強制リフロー（位置を確定させる）
+    void track.offsetWidth;
+
+    track.style.transition = "transform 0.55s ease-in-out";
+    track.style.transform = "translateX(0)";
+
+    selectedPos = 1;
+    updateSelection();
+
+    setTimeout(() => {
+      isMoving = false;
+    }, 550);
+  }
+
+  // 自動スライドタイマー（2.8秒ごと）
   let timer = setInterval(stepRight, 2800);
 
-  // マウスを乗せている間は一時停止（クリックしやすくするため）
-  track.addEventListener("mouseenter", () => clearInterval(timer));
-  track.addEventListener("mouseleave", () => {
+  function resetTimer() {
+    clearInterval(timer);
     timer = setInterval(stepRight, 2800);
-  });
-
-  // 「→」ボタンとも連動
-  const section = track.closest(".news-section");
-  const nextBtn = section ? section.querySelector(".news-nav-btn") : null;
-  if (nextBtn) {
-    nextBtn.onclick = stepRight;
   }
+
+  track.addEventListener("mouseenter", () => clearInterval(timer));
+  track.addEventListener("mouseleave", resetTimer);
+
+  // 「←」「→」ボタンとの連動
+  const section = track.closest(".news-section");
+  const prevBtn = section ? section.querySelector(".news-prev-btn") : null;
+  const nextBtn = section ? section.querySelector(".news-next-btn") : null;
+
+  if (prevBtn) {
+    prevBtn.onclick = () => {
+      resetTimer();
+      stepLeft();
+    };
+  }
+  if (nextBtn) {
+    nextBtn.onclick = () => {
+      resetTimer();
+      stepRight();
+    };
+  }
+
+  // ★ PCのマウスドラッグ＆スマホの指スワイプ（つかんで左右に動かす）処理
+  let startX = 0;
+  let currentX = 0;
+  let isDragging = false;
+  let hasDragged = false;
+
+  function onDragStart(clientX) {
+    if (isMoving) return;
+    isDragging = true;
+    hasDragged = false;
+    startX = clientX;
+    currentX = clientX;
+    clearInterval(timer);
+    track.style.transition = "none";
+  }
+
+  function onDragMove(clientX) {
+    if (!isDragging) return;
+    currentX = clientX;
+    const diff = currentX - startX;
+    if (Math.abs(diff) > 8) {
+      hasDragged = true; // クリックではなくドラッグ操作と判定
+    }
+    // つかんだ指やマウスに合わせて少し追従させる
+    track.style.transform = `translateX(${diff * 0.45}px)`;
+  }
+
+  function onDragEnd() {
+    if (!isDragging) return;
+    isDragging = false;
+    const diff = currentX - startX;
+    const threshold = 40; // 40px以上動かしたらスライド実行
+
+    if (diff < -threshold) {
+      // 左へ引っ張った → 右のニュースへ進む
+      stepRight();
+    } else if (diff > threshold) {
+      // 右へ引っ張った → 左のニュースへ戻る
+      stepLeft();
+    } else {
+      // 少ししか動かさなかった場合は元の位置へ戻す
+      track.style.transition = "transform 0.3s ease";
+      track.style.transform = "translateX(0)";
+    }
+    resetTimer();
+  }
+
+  // マウス操作（PC）
+  track.addEventListener("mousedown", (e) => {
+    e.preventDefault();
+    onDragStart(e.clientX);
+  });
+  window.addEventListener("mousemove", (e) => onDragMove(e.clientX));
+  window.addEventListener("mouseup", onDragEnd);
+
+  // タッチ操作（スマホ）
+  track.addEventListener(
+    "touchstart",
+    (e) => {
+      onDragStart(e.touches[0].clientX);
+    },
+    { passive: true },
+  );
+  track.addEventListener(
+    "touchmove",
+    (e) => {
+      onDragMove(e.touches[0].clientX);
+    },
+    { passive: true },
+  );
+  track.addEventListener("touchend", onDragEnd);
+
+  // ドラッグ操作の直後に誤ってニュース記事のリンク（<a>）が開くのを防ぐ
+  track.querySelectorAll(".news-slide-card").forEach((card) => {
+    card.addEventListener("click", (e) => {
+      if (hasDragged) {
+        e.preventDefault();
+      }
+    });
+  });
 });
+
 // --- オンラインメニューまでスクロールしたら背景を焦げ茶色にする ---
 // --- オンラインメニュー（こげ茶エリア）に入った瞬間、背景全体もこげ茶にする ---
 // --- まほろばニュースが画面の真ん中に来たら、背景をこげ茶にして上部を固定＆オンラインメニューを巻き上げる ---
@@ -423,7 +552,7 @@ function showToast(message) {
     splash.appendChild(bird);
   });
 
-   // 4. 舞い散る「花」を18個ランダム生成（上から自然に広がりながらゆっくり落ちる）
+  // 4. 舞い散る「花」を18個ランダム生成（上から自然に広がりながらゆっくり落ちる）
   const flowerColors = ["#f4a4b8", "#fbd0d9", "#e6b450", "#fff0f5"];
   for (let i = 0; i < 18; i++) {
     const flower = document.createElement("div");
