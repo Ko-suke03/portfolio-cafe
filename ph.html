@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>私たちの理念・こだわり | まほろばCAFE</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* 理念ページ専用の装飾スタイル */
+        .philosophy-page-hero {
+            background: linear-gradient(135deg, #3a2015 0%, #23120b 100%);
+            color: #fff9f0;
+            border: 2px solid #e6b450;
+            border-radius: 12px;
+            padding: 45px 30px;
+            text-align: center;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 25px rgba(58, 30, 18, 0.22);
+        }
+
+        .philosophy-page-hero .sub {
+            font-family: "Cinzel", serif;
+            color: #e6b450;
+            font-size: 0.85rem;
+            letter-spacing: 0.25em;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .philosophy-page-hero h2 {
+            font-family: "Yuji Boku", serif;
+            font-size: 2.1rem;
+            font-weight: normal;
+            margin: 0 0 18px 0;
+            letter-spacing: 0.12em;
+            line-height: 1.4;
+        }
+
+        .philosophy-page-hero p {
+            font-size: 1rem;
+            line-height: 2;
+            max-width: 680px;
+            margin: 0 auto;
+            color: #f4ece1;
+        }
+
+        /* 3つのこだわりカード */
+        .commitment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            margin-bottom: 40px;
+        }
+
+        .commitment-card {
+            background: #fffdf9;
+            border: 2px solid #dfd3c3;
+            border-radius: 12px;
+            padding: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            align-items: center;
+            box-shadow: 0 6px 18px rgba(58, 30, 18, 0.08);
+        }
+
+        .commitment-card:nth-child(even) {
+            flex-direction: row-reverse;
+            /* 2つ目は画像と文章を左右入れ替えてリズムを出す */
+        }
+
+        .commitment-img {
+            flex: 1;
+            min-width: 260px;
+            max-width: 380px;
+            height: 240px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #e6b450;
+        }
+
+        .commitment-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .commitment-body {
+            flex: 1.4;
+            min-width: 260px;
+        }
+
+        .commitment-num {
+            font-family: "Cinzel", serif;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #b14100;
+            letter-spacing: 0.15em;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .commitment-body h3 {
+            font-family: "Yuji Boku", serif;
+            font-size: 1.55rem;
+            font-weight: normal;
+            color: #2b1810;
+            margin: 0 0 14px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #b5a491;
+        }
+
+        .commitment-body p {
+            font-size: 0.96rem;
+            line-height: 1.9;
+            color: #3e271d;
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            .philosophy-page-hero {
+                padding: 30px 18px;
+            }
+
+            .philosophy-page-hero h2 {
+                font-size: 1.5rem;
+            }
+
+            .commitment-card {
+                padding: 18px 16px;
+                gap: 18px;
+            }
+
+            .commitment-img {
+                max-width: 100%;
+                height: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ヘッダー -->
+    <header class="site-header">
+        <h1 class="logo" onclick="location.href='index.html'">
+            まほろば<span class="logo-sub">CAFE</span>
+        </h1>
+        <button class="cart-btn" onclick="location.href='index.html'">
+            ← ストアトップへ戻る
+        </button>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">まほろばの理念・こだわり</h2>
+
+        <!-- メインメッセージ枠 -->
+        <div class="philosophy-page-hero">
+            <span class="sub">OUR PHILOSOPHY</span>
+            <h2>一杯の珈琲に、<br />奈良の静寂と温もりを。</h2>
+            <p>
+                古都・奈良の豊かな自然と穏やかな時間が流れるこの場所で、<br />
+                「まほろばCAFE」は心ほどけるひとときをお届けしています。<br />
+                店名の「まほろば」とは、古語で「素晴らしい場所・住みやすい理想郷」を意味する言葉。<br />
+                日常の忙しさを少しだけ忘れ、香り高い珈琲と手作りのお菓子とともに、<br />
+                皆さまにとっての“まほろば”でありたいと願っています。
+            </p>
+        </div>
+
+        <!-- 3つのこだわり -->
+        <div class="commitment-list">
+            <!-- こだわり1 -->
+            <div class="commitment-card">
+                <div class="commitment-img">
+                    <img src="images/image_6081bb52.jpeg" alt="自家焙煎ブレンド豆" />
+                </div>
+                <div class="commitment-body">
+                    <span class="commitment-num">COMMITMENT 01</span>
+                    <h3>丁寧な自家焙煎と、澄んだ後味</h3>
+                    <p>
+                        世界中から厳選した生豆を、その日の気温や湿度に合わせて少しずつ丁寧に焙煎しています。雑味を取り除き、豆本来の香ばしい甘みとすっきりとした後味を引き出すことで、毎日何杯でも飲みたくなる優しい一杯に仕上げています。
+                    </p>
+                </div>
+            </div>
+
+            <!-- こだわり2 -->
+            <div class="commitment-card">
+                <div class="commitment-img">
+                    <img src="images/ダウンロード.jpg" alt="手作りスイーツ" />
+                </div>
+                <div class="commitment-body">
+                    <span class="commitment-num">COMMITMENT 02</span>
+                    <h3>珈琲に寄り添う、職人の手作り甘味</h3>
+                    <p>
+                        京都宇治の一番茶を使った濃厚テリーヌショコラや、旬の苺を贅沢に使ったケーキなど、すべてのスイーツを店内の厨房でひとつずつ手作りしています。珈琲の香りを引き立てる上品な甘さと口溶けを大切にしています。
+                    </p>
+                </div>
+            </div>
+
+            <!-- こだわり3 -->
+            <div class="commitment-card">
+                <div class="commitment-img">
+                    <img src="images/store.jpg" alt="まほろばCAFE 店舗" />
+                </div>
+                <div class="commitment-body">
+                    <span class="commitment-num">COMMITMENT 03</span>
+                    <h3>ご自宅でも、お店と変わらない寛ぎを</h3>
+                    <p>
+                        「お店で味わったあの珈琲やケーキを、大切な人にも贈りたい」「自宅での読書時間に楽しみたい」というお声からオンラインストアを開設しました。焙煎したての豆や作りたての焼き菓子を、心を込めて全国へお届けします。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- トップへ戻るボタン -->
+        <div style="max-width: 340px; margin: 0 auto 50px;">
+            <button class="btn btn-primary" onclick="location.href='index.html'">
+                オンラインメニューを見る
+            </button>
+        </div>
+    </main>
+
+    <footer>
+        <section class="access-section" style="max-width: 1050px; margin: 0 auto 40px; padding: 0 20px;">
+            <div class="access-card">
+                <div class="access-info">
+                    <h3>まほろばCAFE 本店</h3>
+                    <p>〒630-0000 奈良県〇〇市〇〇町1-2-3</p>
+                    <p>営業時間：8:00 〜 19:00（定休日：水曜日）</p>
+                </div>
+            </div>
+        </section>
+    </footer>
+</body>
+
+</html>

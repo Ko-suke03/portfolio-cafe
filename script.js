@@ -199,6 +199,7 @@ function checkout() {
 }
 
 // --- まほろばニュース：左右ボタン＆マウスドラッグ・スマホスワイプ対応 ---
+// --- まほろばニュース：常に「左・真ん中(選択)・右」の3つが見えて中央が選択されるスライダー ---
 const allNewsTracks = document.querySelectorAll(".news-slider-track");
 
 allNewsTracks.forEach((track) => {
@@ -209,9 +210,8 @@ allNewsTracks.forEach((track) => {
   }
 
   let isMoving = false;
-  let selectedPos = 0;
 
-  // カード1枚分の幅＋隙間(gap)を自動計算（PCは18px、スマホは10pxに対応）
+  // カード1枚分の幅＋隙間(gap)を自動計算
   function getStepWidth() {
     const cards = track.querySelectorAll(".news-slide-card");
     if (cards.length === 0) return 0;
@@ -219,74 +219,63 @@ allNewsTracks.forEach((track) => {
     return cards[0].getBoundingClientRect().width + gap;
   }
 
-  function updateSelection() {
+  // ★ 指定した位置（基本的には真ん中＝インデックス1）のカードだけを選択状態にする
+  function setSelectedIndex(targetIdx) {
     const cards = track.querySelectorAll(".news-slide-card");
     cards.forEach((card, idx) => {
-      card.classList.toggle("is-selected", idx === selectedPos);
+      card.classList.toggle("is-selected", idx === targetIdx);
     });
   }
 
-  updateSelection();
+  // 最初から「真ん中（インデックス1）」を選択状態にしておく（左＝0番目、中央＝1番目、右＝2番目）
+  setSelectedIndex(1);
 
-  // ★ 右へ進む動き（→ボタン / 左へスワイプ時）
+  // ★ 右へ進む動き（→ボタン / 左へスワイプ / 自動再生）
   function stepRight() {
     if (isMoving) return;
     const cards = track.querySelectorAll(".news-slide-card");
     if (cards.length <= 1) return;
 
-    if (selectedPos === 0) {
-      selectedPos = 1;
-      updateSelection();
-      return;
-    }
-
     isMoving = true;
     const stepWidth = getStepWidth();
 
+    // スライド開始と同時に、これから真ん中に来る「2番目」を選択状態に切り替える
+    setSelectedIndex(2);
+
     track.style.transition = "transform 0.55s ease-in-out";
     track.style.transform = `translateX(-${stepWidth}px)`;
-
-    selectedPos = 2;
-    updateSelection();
 
     setTimeout(() => {
       track.style.transition = "none";
       track.appendChild(cards[0]);
       track.style.transform = "translateX(0)";
-      selectedPos = 1;
-      updateSelection();
+      // 並びが1つ左へ詰まったので、真ん中（インデックス1）の選択を維持
+      setSelectedIndex(1);
       isMoving = false;
     }, 550);
   }
 
-  // ★ 左へ戻る動き（←ボタン / 右へスワイプ時）
+  // ★ 左へ戻る動き（←ボタン / 右へスワイプ）
   function stepLeft() {
     if (isMoving) return;
     const cards = track.querySelectorAll(".news-slide-card");
     if (cards.length <= 1) return;
 
-    if (selectedPos > 1) {
-      selectedPos = 1;
-      updateSelection();
-      return;
-    }
-
     isMoving = true;
     const stepWidth = getStepWidth();
 
-    // 末尾のカードを先頭に持ってきて、瞬時に左へずらした状態から0へ戻す
+    // 末尾のカードを先頭に回して左へずらした状態からスタート
     track.style.transition = "none";
     track.insertBefore(cards[cards.length - 1], cards[0]);
     track.style.transform = `translateX(-${stepWidth}px)`;
 
-    // 強制リフロー（位置を確定させる）
+    // 先頭が1つ増えた状態なので、真ん中に来る「インデックス1」をすぐに選択状態にする
+    setSelectedIndex(1);
+
     void track.offsetWidth;
 
     track.style.transition = "transform 0.55s ease-in-out";
     track.style.transform = "translateX(0)";
-
-    selectedPos = 1;
-    updateSelection();
 
     setTimeout(() => {
       isMoving = false;
@@ -322,7 +311,7 @@ allNewsTracks.forEach((track) => {
     };
   }
 
-  // ★ PCのマウスドラッグ＆スマホの指スワイプ（つかんで左右に動かす）処理
+  // PCマウスドラッグ＆スマホ指スワイプ操作
   let startX = 0;
   let currentX = 0;
   let isDragging = false;
@@ -343,9 +332,8 @@ allNewsTracks.forEach((track) => {
     currentX = clientX;
     const diff = currentX - startX;
     if (Math.abs(diff) > 8) {
-      hasDragged = true; // クリックではなくドラッグ操作と判定
+      hasDragged = true;
     }
-    // つかんだ指やマウスに合わせて少し追従させる
     track.style.transform = `translateX(${diff * 0.45}px)`;
   }
 
@@ -353,23 +341,19 @@ allNewsTracks.forEach((track) => {
     if (!isDragging) return;
     isDragging = false;
     const diff = currentX - startX;
-    const threshold = 40; // 40px以上動かしたらスライド実行
+    const threshold = 40;
 
     if (diff < -threshold) {
-      // 左へ引っ張った → 右のニュースへ進む
       stepRight();
     } else if (diff > threshold) {
-      // 右へ引っ張った → 左のニュースへ戻る
       stepLeft();
     } else {
-      // 少ししか動かさなかった場合は元の位置へ戻す
       track.style.transition = "transform 0.3s ease";
       track.style.transform = "translateX(0)";
     }
     resetTimer();
   }
 
-  // マウス操作（PC）
   track.addEventListener("mousedown", (e) => {
     e.preventDefault();
     onDragStart(e.clientX);
@@ -377,24 +361,14 @@ allNewsTracks.forEach((track) => {
   window.addEventListener("mousemove", (e) => onDragMove(e.clientX));
   window.addEventListener("mouseup", onDragEnd);
 
-  // タッチ操作（スマホ）
-  track.addEventListener(
-    "touchstart",
-    (e) => {
-      onDragStart(e.touches[0].clientX);
-    },
-    { passive: true },
-  );
-  track.addEventListener(
-    "touchmove",
-    (e) => {
-      onDragMove(e.touches[0].clientX);
-    },
-    { passive: true },
-  );
+  track.addEventListener("touchstart", (e) => {
+    onDragStart(e.touches[0].clientX);
+  }, { passive: true });
+  track.addEventListener("touchmove", (e) => {
+    onDragMove(e.touches[0].clientX);
+  }, { passive: true });
   track.addEventListener("touchend", onDragEnd);
 
-  // ドラッグ操作の直後に誤ってニュース記事のリンク（<a>）が開くのを防ぐ
   track.querySelectorAll(".news-slide-card").forEach((card) => {
     card.addEventListener("click", (e) => {
       if (hasDragged) {
@@ -404,44 +378,46 @@ allNewsTracks.forEach((track) => {
   });
 });
 
+
 // --- オンラインメニューまでスクロールしたら背景を焦げ茶色にする ---
 // --- オンラインメニュー（こげ茶エリア）に入った瞬間、背景全体もこげ茶にする ---
 // --- まほろばニュースが画面の真ん中に来たら、背景をこげ茶にして上部を固定＆オンラインメニューを巻き上げる ---
-let isLockedAtNews = false;
+// --- 2枚画像の下あたりが画面中央に来たら、背景をこげ茶にして上部を固定＆オンラインメニューを巻き上げる ---
+let isLockedAtBanner = false;
 
 window.addEventListener("scroll", () => {
-  const newsSection = document.querySelector(".news-section");
+  const heroBanner = document.querySelector(".hero-split-banner");
   const topArea = document.querySelector(".top-sticky-area");
   const pageList = document.getElementById("page-list");
 
   // 商品詳細やカート画面のときは解除
-  if (!newsSection || !topArea || pageList.classList.contains("hidden")) {
+  if (!heroBanner || !topArea || pageList.classList.contains("hidden")) {
     document.body.classList.remove("dark-menu-mode");
-    isLockedAtNews = false;
+    isLockedAtBanner = false;
     return;
   }
 
-  const newsRect = newsSection.getBoundingClientRect();
-  // まほろばニュースの「真ん中（中心）」のY座標を計算
-  const newsCenterY = newsRect.top + newsRect.height / 2;
+  const bannerRect = heroBanner.getBoundingClientRect();
+  // ★ 2枚画像の「下端付近（上から85%の位置）」のY座標を計算
+  const bannerTriggerY = bannerRect.top + bannerRect.height * 0.85;
   // 画面の高さの真ん中（50%の位置）
   const screenCenterY = window.innerHeight * 0.5;
 
-  // ニュースの真ん中が画面の真ん中より上までスクロールされた瞬間
-  if (newsCenterY <= screenCenterY) {
-    if (!isLockedAtNews) {
-      // 固定する瞬間の topArea の位置を記録して、ガクッと動かずその場でピタッと止める
+  // 2枚画像の下あたりが画面の真ん中より上までスクロールされた瞬間
+  if (bannerTriggerY <= screenCenterY) {
+    if (!isLockedAtBanner) {
+      // 固定する瞬間の topArea の位置を記録して、その場でピタッと止める
       const currentTop = topArea.getBoundingClientRect().top;
       topArea.style.setProperty("--sticky-top", `${currentTop}px`);
       document.body.classList.add("dark-menu-mode");
-      isLockedAtNews = true;
+      isLockedAtBanner = true;
     }
   } else {
     // 上にスクロールして戻ったら固定と背景色を解除
-    if (isLockedAtNews) {
+    if (isLockedAtBanner) {
       document.body.classList.remove("dark-menu-mode");
       topArea.style.removeProperty("--sticky-top");
-      isLockedAtNews = false;
+      isLockedAtBanner = false;
     }
   }
 });
