@@ -2022,3 +2022,18 @@ body.dark-menu-mode .christmas-banner-title::after {
     height: 310px !important; /* ★ スマホでもカードを縦に長く伸ばす */
   }
 }
+/* =========================================
+   スマホ画面：ニュースのボックスの高さを少し減らしてスッキリさせる
+   ========================================= */
+@media (max-width: 800px) {
+  .news-section {
+    padding-bottom: 14px !important;
+    margin-bottom: 16px !important;
+  }
+  .news-slide-img {
+    height: 260px !important; /* ★ 高さを少し減らす（お好みで 190px〜230px で調整可） */
+  }
+  .news-slide-body {
+    padding: 12px 14px 14px !important;
+  }
+}
