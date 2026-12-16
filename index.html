@@ -14,8 +14,8 @@
 </head>
 
 <body>
-        <!-- ★ オープニング演出用（鹿・鳥・花が舞う茶色の幕） -->
-        <div id="opening-splash" class="opening-splash"></div>
+    <!-- ★ オープニング演出用（鹿・鳥・花が舞う茶色の幕） -->
+    <div id="opening-splash" class="opening-splash"></div>
     <!-- 画面切り替えエフェクト用の幕 -->
     <div id="coffee-overlay" class="coffee-fade-overlay"></div>
 
@@ -38,93 +38,99 @@
                 <div class="news-section">
                     <div class="news-header-row">
                         <h2 class="news-header">まほろばニュース（お知らせ・イベント）</h2>
-                        <div class="news-controls">
-                            <button type="button" class="news-nav-btn news-prev-btn" aria-label="左へ戻る">←</button>
-                            <button type="button" class="news-nav-btn news-next-btn" aria-label="右へ進む">→</button>
-                        </div>
                     </div>
-                         
-            
-                    <div class="news-slider-viewport">
-                        <div class="news-slider-track" id="news-track">
-                            <!-- 1つ目のニュース -->
-                            <a href="event-matcha.html" class="news-slide-card">
-                                <div class="news-slide-img">
-                                    <img src="images/ダウンロード.jpg" alt="濃厚宇治抹茶のテリーヌショコラ" />
-                                </div>
-                                <div class="news-slide-body">
-                                    <div class="news-meta">
-                                        <span class="news-date">2026.01.31</span>
-                                        <span class="news-badge badge-new">新発売</span>
+
+                    <!-- スライドショーの上に半透明の「＜」「＞」を重ねる枠 -->
+                    <div class="news-slider-wrapper">
+                        <button type="button" class="news-edge-btn news-prev-btn" aria-label="左へ戻る">＜</button>
+
+                        <div class="news-slider-viewport">
+                            <div class="news-slider-track" id="news-track">
+                                <!-- 1つ目のニュース -->
+                                <a href="event-matcha.html" class="news-slide-card">
+                                    <div class="news-slide-img">
+                                        <img src="images/ダウンロード.jpg" alt="濃厚宇治抹茶のテリーヌショコラ" />
                                     </div>
-                                    <p class="news-slide-title">「濃厚宇治抹茶のテリーヌショコラ」がオンラインストアで発売されました！</p>
-                                </div>
-                            </a>
-            
-                            <!-- 2つ目のニュース -->
-                            <a href="event-valentine.html" class="news-slide-card">
-                                <div class="news-slide-img">
-                                    <img src="images/image_49644b45.jpeg" alt="バレンタイン限定ブレンド豆" />
-                                </div>
-                                <div class="news-slide-body">
-                                    <div class="news-meta">
-                                        <span class="news-date">2026.02.10</span>
-                                        <span class="news-badge badge-event">イベント</span>
+                                    <div class="news-slide-body">
+                                        <div class="news-meta">
+                                            <span class="news-date">2026.12.9</span>
+                                            <span class="news-badge badge-new">新発売</span>
+                                        </div>
+                                        <p class="news-slide-title">「濃厚宇治抹茶のテリーヌショコラ」がオンラインストアで発売されました！</p>
                                     </div>
-                                    <p class="news-slide-title">クリスマス限定！自家焙煎ブレンド豆のギフトラッピング無料キャンペーン開催中</p>
-                                </div>
-                            </a>
-            
-                            <!-- 3つ目のニュース -->
-                            <a href="event-holiday.html" class="news-slide-card">
-                                <div class="news-slide-img">
-                                    <img src="images/store.jpg" alt="店舗外観・営業スケジュール" />
-                                </div>
-                                <div class="news-slide-body">
-                                    <div class="news-meta">
-                                        <span class="news-date">2026.02.25</span>
-                                        <span class="news-badge badge-info">店舗情報</span>
+                                </a>
+
+                                <!-- 2つ目のニュース -->
+                                <a href="event-valentine.html" class="news-slide-card">
+                                    <div class="news-slide-img">
+                                        <img src="images/image_49644b45.jpeg" alt="クリスマス限定ブレンド豆" />
                                     </div>
-                                    <p class="news-slide-title">3月の営業スケジュールと臨時休業日のお知らせ</p>
-                                </div>
-                            </a>
-            
-                            <!-- 4つ目のニュース -->
-                            <a href="event-strawberry.html" class="news-slide-card">
-                                <div class="news-slide-img">
-                                    <img src="images/image_76732208.jpeg" alt="春限定スイーツ" />
-                                </div>
-                                <div class="news-slide-body">
-                                    <div class="news-meta">
-                                        <span class="news-date">2026.03.15</span>
-                                        <span class="news-badge badge-new">新発売</span>
+                                    <div class="news-slide-body">
+                                        <div class="news-meta">
+                                            <span class="news-date">2026.12.10</span>
+                                            <span class="news-badge badge-event">イベント</span>
+                                        </div>
+                                        <p class="news-slide-title">クリスマス限定！自家焙煎ブレンド豆のギフトラッピング無料キャンペーン開催中</p>
                                     </div>
-                                    <p class="news-slide-title">イチゴを贅沢に盛り込んだ春限定スイーツが登場！🌸</p>
-                                </div>
-                            </a>
+                                </a>
+
+                                <!-- 3つ目のニュース -->
+                                <a href="event-holiday.html" class="news-slide-card">
+                                    <div class="news-slide-img">
+                                        <img src="images/store.jpg" alt="店舗外観・営業スケジュール" />
+                                    </div>
+                                    <div class="news-slide-body">
+                                        <div class="news-meta">
+                                            <span class="news-date">2026.11.26</span>
+                                            <span class="news-badge badge-info">店舗情報</span>
+                                        </div>
+                                        <p class="news-slide-title">12月の営業スケジュールと臨時休業日のお知らせ</p>
+                                    </div>
+                                </a>
+
+                                <!-- 4つ目のニュース -->
+                                <a href="event-strawberry.html" class="news-slide-card">
+                                    <div class="news-slide-img">
+                                        <img src="images/image_76732208.jpeg" alt="春限定スイーツ" />
+                                    </div>
+                                    <div class="news-slide-body">
+                                        <div class="news-meta">
+                                            <span class="news-date">2026.12.8</span>
+                                            <span class="news-badge badge-new">新発売</span>
+                                        </div>
+                                        <p class="news-slide-title">イチゴを贅沢に盛り込んだクリスマス限定スイーツが登場！🌸</p>
+                                    </div>
+                                </a>
+                            </div>
                         </div>
+
+                        <!-- ★ 抜けていた右端の「＞」ボタンを追加！ -->
+                        <button type="button" class="news-edge-btn news-next-btn" aria-label="右へ進む">＞</button>
                     </div>
                 </div>
-                    <section class="philosophy-section">
-                        <div class="philosophy-inner">
-                            <span class="philosophy-sub">企業理念</span>
-                            <h2 class="philosophy-title">一杯の珈琲に、奈良の静寂と温もりを。</h2>
-                            <p class="philosophy-text">
-                                古都・奈良の豊かな自然と歴史が息づくこの地で、<br class="pc-only" />
-                                「まほろばCAFE」は名前の通り皆様に素晴らしい場を提供します。<br />
-                                地産地消を掲げできるだけ産地の素材を生かし、職人が手作りする四季折々の味。<br class="pc-only" />
-                                日常の喧騒を忘れ、大切な人と語らう“まほろば”でありたいと願っています。
-                            </p>
-                            <div class="philosophy-action">
-                                <a href="ph.html" class="philosophy-link-btn">私たちの理念・こだわりを詳しく見る ＞</a>
-                            </div>
+                <!-- ★ ここで「まほろばニュース（.news-section）」が正しく終わる -->
+
+                <section class="philosophy-section">
+
+                    <div class="philosophy-inner">
+                        <span class="philosophy-sub">企業理念</span>
+                        <h2 class="philosophy-title">一杯の珈琲に、奈良の静寂と温もりを。</h2>
+                        <p class="philosophy-text">
+                            古都・奈良の豊かな自然と歴史が息づくこの地で、<br class="pc-only" />
+                            「まほろばCAFE」は名前の通り皆様に素晴らしい場を提供します。<br />
+                            地産地消を掲げできるだけ産地の素材を生かし、職人が手作りする四季折々の味。<br class="pc-only" />
+                            日常の喧騒を忘れ、大切な人と語らう“まほろば”でありたいと願っています。
+                        </p>
+                        <div class="philosophy-action">
+                            <a href="ph.html" class="philosophy-link-btn">私たちの理念・こだわりを詳しく見る ＞</a>
                         </div>
-                    </section>
-                            <!-- ★ 2枚画像のすぐ上に追加するタイトル -->
-                            <div class="christmas-banner-header">
-                                <span class="christmas-banner-sub">🦌CHRISTMAS SPECIAL 2026🦌</span>
-                                <h2 class="christmas-banner-title">クリスマス限定ケーキ発売！</h2>
-                            </div>
+                    </div>
+                </section>
+                <!-- ★ 2枚画像のすぐ上に追加するタイトル -->
+                <div class="christmas-banner-header">
+                    <span class="christmas-banner-sub">🦌CHRISTMAS SPECIAL 2026🦌</span>
+                    <h2 class="christmas-banner-title">クリスマス限定ケーキ発売！</h2>
+                </div>
 
 
 
@@ -138,7 +144,7 @@
                             <span class="hero-split-tag">クリスマス限定</span>
                         </div>
                     </a>
-            
+
                     <!-- 右側：ショートケーキ -->
                     <a href="original-christmas.html" class="hero-split-item hero-right">
                         <img src="images/苺のクリスマスショートケーキ.png" alt="赤色のオリジナル商品" />

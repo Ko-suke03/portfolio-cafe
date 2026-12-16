@@ -687,19 +687,21 @@ body {
   background: #fffdf9;
   border: 2px solid #dfd3c3;
   border-radius: 12px;
-  padding: 20px;
+  padding: 28px 32px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  align-items: center;
+  flex-direction: row; /* ★ 横並びにする */
+  justify-content: center; /* ★ 広げずに2つの塊を中央に集める */
+  align-items: center; /* ★ 上下の高さを中央に揃える */
+  gap: 28px; /* 文字と地図の間のちょうど良い隙間 */
   box-shadow: 0 8px 20px rgba(58, 30, 18, 0.1);
 }
 
+/* 左側：店舗情報（文字は左寄せ） */
 .access-info {
-  flex: 1;
-  min-width: 220px;
-  font-size: 0.9rem;
-  line-height: 1.6;
+  flex: 0 1 auto; /* 無駄に横へ広げず内容に合わせた幅にする */
+  text-align: left; /* ★ 文字は左寄せ */
+  font-size: 0.92rem;
+  line-height: 1.75;
 }
 
 .access-info h3 {
@@ -711,21 +713,40 @@ body {
 }
 
 .map-wrapper {
-  flex: 1.2;
-  min-width: 240px;
+  width: 55%;
+  max-width: 480px;
+  flex-shrink: 0; /* 地図が潰れないように幅をキープ */
+  margin: 0;
   border-radius: 8px;
   overflow: hidden;
-  border: 3px solid #e6b450;
+  border: 3px solid #e6b450; /* 黄色い枠線が55%の地図に密着 */
   line-height: 0;
+  box-shadow: 0 4px 12px rgba(58, 30, 18, 0.12);
 }
 
 .map-wrapper iframe {
   width: 100% !important;
-  height: 240px;
+  height: 230px;
   display: block;
   border: none;
 }
 
+/* スマホ表示（680px以下）は縦並びに戻して見やすく調整 */
+@media (max-width: 680px) {
+  .access-card {
+    flex-direction: column;
+    padding: 20px 16px;
+    gap: 18px;
+  }
+  .access-info {
+    width: 100%;
+    text-align: left;
+  }
+  .map-wrapper {
+    width: 100%;
+    max-width: 100%;
+  }
+}
 /* --- 商品詳細ページのオプション選択エリア（コーヒー豆用） --- */
 .product-options {
   background-color: #f7efe4;
@@ -1020,7 +1041,6 @@ body.dark-menu-mode .top-sticky-area {
 }
 
 /* --- 2. オンラインメニュー：斜めにカットされて上に巻き上がってくるエリア --- */
-/* --- 2. オンラインメニュー：上だけ斜めにカット、下は真っ直ぐにして裏を隠す --- */
 .online-menu-section {
   position: relative;
   z-index: 10;
@@ -1057,8 +1077,6 @@ body.dark-menu-mode .access-section .section-title {
   color: #fff9f0;
   border-bottom-color: #e6b450;
 }
-
-/* --- スマホ表示（600px以下）の斜め角度・余白調整 --- */
 @media (max-width: 600px) {
   .online-menu-section {
     margin-top: 120px; /* ★ スマホ時も上がるタイミングを少し遅らせる */
@@ -1711,11 +1729,11 @@ a.hero-split-item {
 
 /* スマホ表示（600px以下）はさらにコンパクトに圧縮 */
 @media (max-width: 600px) {
-    .news-slide-img {
-    height: 225px !important; 
+  .news-slide-img {
+    height: 225px !important;
   }
   .news-slide-body {
-    padding: 16px 14px 18px !important; 
+    padding: 16px 14px 18px !important;
   }
   .pc-only {
     display: none;
@@ -1854,5 +1872,79 @@ body.dark-menu-mode .christmas-banner-title::after {
   }
   100% {
     filter: brightness(1.18);
+  }
+}
+/* =========================================
+   ニューススライダー左右端の「＜」「＞」ナビゲーションボタン
+   ========================================= */
+/* =========================================
+   スライドショーの「＜」「＞」：内側へ寄せて大きく＆より半透明に
+   ========================================= */
+.news-slider-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 0 !important;
+}
+
+.news-edge-btn {
+  position: absolute;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 20;
+  /* ★ ボタン自体を大きくする（42px → 54px） */
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 50%;
+  /* ★ 透明度を高めて、後ろの画像がしっかり透ける軽やかな半透明にする */
+  background-color: rgba(43, 24, 16, 0.28) !important;
+  backdrop-filter: blur(2px);
+  color: rgba(255, 249, 240, 0.95) !important;
+  border: 1.5px solid rgba(230, 180, 80, 0.5) !important;
+  /* ★ 中の「＜」「＞」文字も大きくする */
+  font-size: 1.55rem !important;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* ホバー・タップ時は少しだけ濃くして押しやすくする */
+.news-edge-btn:hover {
+  background-color: rgba(177, 65, 0, 0.72) !important;
+  border-color: #e6b450 !important;
+  transform: translateY(-50%) scale(1.06) !important;
+}
+
+.news-edge-btn:active {
+  transform: translateY(-50%) scale(0.95) !important;
+}
+
+/* ★ PC表示：端（14px）ではなく、かなり内側（画面幅の12%〜14%内側）へ配置 */
+.news-edge-btn.news-prev-btn {
+  left: 14vw !important;
+}
+
+.news-edge-btn.news-next-btn {
+  right: 14vw !important;
+}
+
+/* スマホ表示（600px以下）のサイズと内側の位置調整 */
+@media (max-width: 600px) {
+  .news-edge-btn {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 1.25rem !important;
+  }
+  /* ★ スマホでも端ではなく、真ん中のボックスのすぐ左右（8vw内側）に配置 */
+  .news-edge-btn.news-prev-btn {
+    left: 8vw !important;
+  }
+  .news-edge-btn.news-next-btn {
+    right: 8vw !important;
   }
 }
