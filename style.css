@@ -369,7 +369,7 @@ body {
 /* 1枚ごとのニュース画像カード（基本状態） */
 .news-slide-card {
   flex: 0 0 calc((100% - 36px) / 2.4); /* 2.4枚見えの絶妙な幅 */
-    border-color: #8c583a;
+  border-color: #8c583a;
   background: #fff;
   border: 2px solid #dfd3c3;
   border-radius: 8px;
@@ -829,7 +829,6 @@ body {
 }
 
 @keyframes simpleCoffeeGradientFade {
-
   0% {
     opacity: 0;
   }
@@ -890,7 +889,7 @@ body {
   }
 
   /* 4. まほろばニュース：全体をコンパクトに縮小 */
-   /* 4. まほろばニュース：見出しの帯だけ茶色にし、スマホ向けにコンパクト調整 */
+  /* 4. まほろばニュース：見出しの帯だけ茶色にし、スマホ向けにコンパクト調整 */
   .news-section {
     background: #fffdf9;
     border: 2px solid #dfd3c3;
@@ -1490,7 +1489,7 @@ a.hero-split-item {
 .news-slide-card {
   flex: 0 0 calc((100vw - 80px) / 3.1) !important;
   opacity: 0.45 !important; /* ★ ボックス全体を薄くする（お好みで 0.4〜0.55 で調整可） */
-  transform: scale(0.97);   /* 少しだけ小さくして奥行きを出す */
+  transform: scale(0.97); /* 少しだけ小さくして奥行きを出す */
   transition:
     opacity 0.45s ease,
     transform 0.45s ease,
@@ -1645,7 +1644,7 @@ a.hero-split-item {
   background: #fffdf9;
   border: 1px solid #dfd3c3;
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: 10px 18px;
   margin-bottom: 16px;
   box-shadow: 0 4px 12px rgba(58, 30, 18, 0.06);
 }
@@ -1674,7 +1673,7 @@ a.hero-split-item {
 
 .philosophy-title {
   font-family: "Yuji Boku", serif;
-  font-size: 1.5rem;
+  font-size: 1.9rem;
   font-weight: normal;
   color: #2b1810;
   margin: 0 0 6px 0;
@@ -1683,7 +1682,7 @@ a.hero-split-item {
 }
 
 .philosophy-text {
-  font-size: 0.85rem;
+  font-size: 1.1rem;
   line-height: 2;
   color: #3e271d;
   margin: 0 0 10px 0;
@@ -1712,6 +1711,12 @@ a.hero-split-item {
 
 /* スマホ表示（600px以下）はさらにコンパクトに圧縮 */
 @media (max-width: 600px) {
+    .news-slide-img {
+    height: 225px !important; 
+  }
+  .news-slide-body {
+    padding: 16px 14px 18px !important; 
+  }
   .pc-only {
     display: none;
   }
@@ -1791,11 +1796,63 @@ a.hero-split-item {
     font-size: 0.65rem;
   }
   .christmas-banner-title {
-    font-size: 1.35rem;
-    gap: 8px;
+    font-size: 1.15rem;
+    gap: 6px;
+    white-space: nowrap;
   }
   .christmas-banner-title::before,
   .christmas-banner-title::after {
-    width: 22px;
+    width: 14px;
+  }
+  .news-slide-card {
+    opacity: 1 !important; /* ★ 選択されていない左右のボックスも薄くせずくっきり表示 */
+  }
+}
+/* =========================================
+   0.6の位置で背景がこげ茶になった瞬間、光が漏れ出すように発光させる
+   ========================================= */
+.christmas-banner-sub,
+.christmas-banner-title {
+  transition:
+    color 0.5s ease,
+    text-shadow 0.5s ease;
+}
+
+/* ★ CHRISTMAS SPECIAL 2026：シャンパンゴールドの光がふわっと漏れ出す */
+body.dark-menu-mode .christmas-banner-sub {
+  color: #fff3cc !important;
+  text-shadow:
+    0 0 6px rgba(255, 235, 160, 0.9),
+    0 0 16px rgba(230, 180, 80, 0.75),
+    0 0 28px rgba(230, 150, 50, 0.55) !important;
+  animation: warmLightLeak 2.8s ease-in-out infinite alternate;
+}
+
+/* ★ クリスマス限定ケーキ発売！：白熱電球やキャンドルのように温かい光が周囲に広がる */
+body.dark-menu-mode .christmas-banner-title {
+  color: #ffffff !important;
+  text-shadow:
+    0 0 8px rgba(255, 250, 230, 0.95),
+    0 0 18px rgba(245, 195, 95, 0.8),
+    0 0 34px rgba(220, 140, 40, 0.65),
+    0 0 50px rgba(190, 90, 20, 0.45) !important;
+  animation: warmLightLeak 2.8s ease-in-out infinite alternate;
+}
+
+/* 左右の金色の飾り線も光が漏れるように輝かせる */
+body.dark-menu-mode .christmas-banner-title::before,
+body.dark-menu-mode .christmas-banner-title::after {
+  box-shadow:
+    0 0 8px rgba(255, 230, 150, 0.9),
+    0 0 18px rgba(230, 180, 80, 0.7);
+}
+
+/* 光がゆらめきながら漏れ出すアニメーション */
+@keyframes warmLightLeak {
+  0% {
+    filter: brightness(0.95);
+  }
+  100% {
+    filter: brightness(1.18);
   }
 }

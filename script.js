@@ -399,9 +399,9 @@ window.addEventListener("scroll", () => {
 
   const bannerRect = heroBanner.getBoundingClientRect();
   // ★ 2枚画像の「下端付近（上から85%の位置）」のY座標を計算
-  const bannerTriggerY = bannerRect.top + bannerRect.height * 0.85;
+  const bannerTriggerY = bannerRect.top + bannerRect.height * 0.6;
   // 画面の高さの真ん中（50%の位置）
-  const screenCenterY = window.innerHeight * 0.5;
+  const screenCenterY = window.innerHeight * 0.65;
 
   // 2枚画像の下あたりが画面の真ん中より上までスクロールされた瞬間
   if (bannerTriggerY <= screenCenterY) {
@@ -569,4 +569,6 @@ function showToast(message) {
   setTimeout(() => {
     splash.remove();
   }, 3800);
+
+
 })();

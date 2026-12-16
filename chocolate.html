@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>クリスマス限定ベージュ商品 | まほろばCAFE</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- ヘッダー（クリックでトップへ戻る） -->
+    <header class="site-header">
+        <h1 class="logo" onclick="location.href='index.html'">
+            まほろば<span class="logo-sub">CAFE</span>
+        </h1>
+        <button class="cart-btn" onclick="location.href='index.html'">
+            ← ストアトップへ戻る
+        </button>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">クリスマス限定・ベージュの逸品</h2>
+
+        <div class="detail-container">
+            <img src="images/クリスマスの贅沢チョコレートケーキ.png" alt="クリスマスの贅沢チョコレートケーキ" />
+            <div class="detail-info">
+                <span class="hero-split-tag" style="margin-bottom: 12px;">2026年クリスマス限定</span>
+                <h2>クリスマス贅沢　　　　　　　　　チョコレートケーキ</h2>
+                <div class="detail-price">
+                    ¥3,800 <span class="detail-tax">(税込・数量限定)</span>
+                </div>
+                <p class="detail-desc">
+                    落ち着いた大人の聖夜を彩る、まほろばCAFE特製の　　チョコレートクリスマスケーキ。<br /><br />
+                    厳選したクーベルチュールチョコレートと香ばしいヘーゼルナッツのプラリネを何層にも重ね、甘さ控えめで奥深い味わいに仕上げました。深煎りブレンド珈琲との相性も抜群です。
+                </p>
+                <p style="font-size: 0.9rem; color: #6e574b; margin-bottom: 20px;">
+                    ※ご予約期間：2026年12月20日まで（店頭受取・冷凍配送対応）
+                </p>
+                <button class="btn btn-primary" onclick="alert('限定商品のご予約ページへ進みます（準備中）')">
+                    限定商品を予約する
+                </button>
+                <button class="btn btn-secondary" onclick="location.href='index.html'">
+                    ← オンラインストアに戻る
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <section class="access-section" style="max-width: 1050px; margin: 0 auto 40px; padding: 0 20px;">
+            <div class="access-card">
+                <div class="access-info">
+                    <h3>まほろばCAFE 本店</h3>
+                    <p>〒636-0212 奈良県磯城郡三宅町石見440</p>
+                    <p>営業時間：8:00 〜 19:00（定休日：水曜日）</p>
+                </div>
+            </div>
+        </section>
+    </footer>
+</body>
+<script>
+    <!-- 例：beige-christmas.html の予約ボタン -->
+        <button class="btn btn-primary" onclick="showToast('限定商品のご予約を承りました！')">
+            限定商品を予約する
+        </button>
+
+</script>
+</html>
