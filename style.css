@@ -408,7 +408,9 @@ body {
   transform: translateY(-4px);
   box-shadow: 0 8px 18px rgba(58, 30, 18, 0.16);
 }
-
+.container {
+  margin-top: 0;
+}
 .news-slide-img {
   width: 100%;
   height: 150px;
@@ -1464,8 +1466,8 @@ a.hero-split-item {
   border-left: none !important;
   border-right: none !important;
   margin-top: -20px !important; /* ヘッダー下の余白を詰めてスッキリ見せる */
-  margin-bottom: 24px !important;
-  padding-bottom: 18px !important;
+  margin-bottom: 28px !important;
+  padding-bottom: 23px !important;
 }
 
 /* 茶色の見出し帯の中身も、画面の広がりに合わせてゆったり配置 */
@@ -1507,7 +1509,7 @@ a.hero-split-item {
 .news-slide-card {
   flex: 0 0 calc((100vw - 80px) / 3.1) !important;
   opacity: 0.45 !important; /* ★ ボックス全体を薄くする（お好みで 0.4〜0.55 で調整可） */
-  transform: scale(0.97); /* 少しだけ小さくして奥行きを出す */
+  transform: scale(1.08) !important; /* 少しだけ小さくして奥行きを出す */
   transition:
     opacity 0.45s ease,
     transform 0.45s ease,
@@ -1518,7 +1520,7 @@ a.hero-split-item {
 /* ★ 選択されているカード（.is-selected）：そのままくっきり鮮やかに浮かび上がらせる */
 .news-slide-card.is-selected {
   opacity: 1 !important;
-  transform: translateY(-4px) scale(1.02) !important;
+  transform: translateY(-4px) scale(1.3) !important;
   border-color: #b83b27 !important;
   box-shadow:
     0 0 0 3px #e6b450,
@@ -1532,7 +1534,7 @@ a.hero-split-item {
 }
 
 .news-slide-img {
-  height: 210px !important; /* 3個並びの大きなカードに合わせて写真もゆったり大きく */
+  height: 280px !important; /* 3個並びの大きなカードに合わせて写真もゆったり大きく */
 }
 
 .news-slide-body {
@@ -1543,10 +1545,6 @@ a.hero-split-item {
   font-size: 1.05rem !important; /* カードが大きくなった分、文字も読みやすく大きく */
 }
 
-/* タブレット・スマホ表示（800px以下）の調整 */
-/* タブレット・スマホ表示（800px以下）でも3つ並べて見せる調整 */
-/* タブレット・スマホ表示（800px以下）：3つ見せつつ1つあたりを最大限大きくする */
-/* タブレット・スマホ表示（800px以下）：ボックスをさらに大きく迫力あるサイズに拡大 */
 /* =========================================
    1. PC表示：1番目(左)・2番目(ど真ん中・選択)・3番目(右)が完全に中央揃えで並ぶ設定
    ========================================= */
@@ -1946,5 +1944,81 @@ body.dark-menu-mode .christmas-banner-title::after {
   }
   .news-edge-btn.news-next-btn {
     right: 8vw !important;
+  }
+}
+/* =========================================
+   ヘッダーとニュースの隙間をなくし、その分スライドを大きくする
+   ========================================= */
+.container {
+  margin-top: 0 !important; /* ★ ヘッダー下の40pxの隙間をゼロにする */
+}
+
+.news-section {
+  margin-top: 0 !important;
+  border-top: none !important; /* ヘッダーの影の下に自然に繋がるよう上枠線を消す */
+}
+
+/* ★ 隙間を詰めた分、PCのスライド写真とカードをさらに大きくする */
+.news-slide-img {
+  height: 245px !important; /* 210px → 245px に拡大 */
+}
+
+.news-slide-body {
+  padding: 18px 20px !important;
+}
+
+.news-slide-title {
+  font-size: 1.12rem !important;
+}
+
+/* ★ スマホ表示（800px以下）も隙間をゼロにし、スライドをさらに大きく縦長に */
+@media (max-width: 800px) {
+  .container {
+    margin-top: 0px !important;
+  }
+  .news-section {
+    margin-top: 0 !important;
+  }
+  .news-slide-img {
+    height: 250px !important; /* スマホの写真もさらに大きく迫力アップ */
+  }
+  .news-slide-body {
+    padding: 16px 14px 20px !important;
+  }
+}
+/* =========================================
+   茶色い帯のすぐ下まで上の隙間を詰め、カードを長く大きくする
+   ========================================= */
+/* 1. 茶色い帯の下の余白をなくす */
+.news-header-row {
+  margin-bottom: 0 !important;
+}
+
+/* 2. スライド枠の上の余白を最小限（金縁が切れない 6px だけ）にして、カードを茶色い帯のすぐ下まで引き上げる */
+.news-slider-viewport {
+  padding-top: 6px !important;
+  padding-bottom: 14px !important;
+}
+
+/* 3. 上の隙間を詰めた分、画像とカードをさらに長く大きくする */
+.news-slide-img {
+  height: 340px !important; /* ★ 290px → 340px に伸ばしてカードを縦に長くする */
+}
+
+.news-slide-body {
+  padding: 16px 18px 20px !important;
+}
+
+/* スマホ表示（800px以下）も同じように茶色い帯のすぐ下まで詰めて長くする */
+@media (max-width: 800px) {
+  .news-header-row {
+    margin-bottom: 0 !important;
+  }
+  .news-slider-viewport {
+    padding-top: 6px !important;
+    padding-bottom: 12px !important;
+  }
+  .news-slide-img {
+    height: 310px !important; /* ★ スマホでもカードを縦に長く伸ばす */
   }
 }
