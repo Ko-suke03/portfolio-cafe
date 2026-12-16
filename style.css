@@ -2037,3 +2037,15 @@ body.dark-menu-mode .christmas-banner-title::after {
     padding: 12px 14px 14px !important;
   }
 }
+/* カート内の商品名をリンクらしく見せる */
+.cart-item-link {
+  text-decoration: underline;
+  text-decoration-color: rgba(139, 58, 4, 0.35);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.cart-item-left:hover .cart-item-link {
+  color: #b83b27;
+  text-decoration-color: #b83b27;
+}

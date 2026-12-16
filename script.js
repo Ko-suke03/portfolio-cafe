@@ -45,7 +45,7 @@ const products = [
     price: 980,
     image: "images/65fbee52d5fd7.jpg",
     description:
-      "奈良の字卵を使ったフィナンシェ！ぜひ当店の珈琲と一緒にお楽しみください！",
+      "奈良の地卵を使ったフィナンシェ！ぜひ当店の珈琲と一緒にお楽しみください！",
   },
 ];
 
@@ -153,10 +153,10 @@ function renderCart() {
       total += subtotal;
       return `
       <div class="cart-item">
-        <div class="cart-item-left">
+        <div class="cart-item-left" onclick="openProductFromCart('${item.id}')" style="cursor: pointer;" title="この商品の詳細ページを見る">
           <img src="${item.image}" alt="${item.name}">
           <div>
-            <strong>${item.name}</strong><br>
+            <strong class="cart-item-link">${item.name}</strong><br>
             <span>¥${item.price.toLocaleString()} × ${item.quantity}点</span>
           </div>
         </div>
@@ -196,6 +196,26 @@ function checkout() {
   cart = [];
   saveCart();
   showPage("list");
+}
+function checkout() {
+  if (cart.length === 0) return alert("カートが空です。");
+  showToast("ご注文ありがとうございます！注文が確定しました。");
+  cart = [];
+  saveCart();
+  showPage("list");
+}
+function openProductFromCart(productId) {
+  if (productId === "chocolate" || productId === "101") {
+    location.href = "chocolate.html";
+    return;
+  }
+  if (productId === "shortcake" || productId === "102") {
+    location.href = "original-christmas.html";
+    return;
+  }
+
+  const numId = Number(productId);
+  showDetail(isNaN(numId) ? productId : numId);
 }
 
 // --- まほろばニュース：左右ボタン＆マウスドラッグ・スマホスワイプ対応 ---
@@ -361,12 +381,20 @@ allNewsTracks.forEach((track) => {
   window.addEventListener("mousemove", (e) => onDragMove(e.clientX));
   window.addEventListener("mouseup", onDragEnd);
 
-  track.addEventListener("touchstart", (e) => {
-    onDragStart(e.touches[0].clientX);
-  }, { passive: true });
-  track.addEventListener("touchmove", (e) => {
-    onDragMove(e.touches[0].clientX);
-  }, { passive: true });
+  track.addEventListener(
+    "touchstart",
+    (e) => {
+      onDragStart(e.touches[0].clientX);
+    },
+    { passive: true },
+  );
+  track.addEventListener(
+    "touchmove",
+    (e) => {
+      onDragMove(e.touches[0].clientX);
+    },
+    { passive: true },
+  );
   track.addEventListener("touchend", onDragEnd);
 
   track.querySelectorAll(".news-slide-card").forEach((card) => {
@@ -377,7 +405,6 @@ allNewsTracks.forEach((track) => {
     });
   });
 });
-
 
 // --- オンラインメニューまでスクロールしたら背景を焦げ茶色にする ---
 // --- オンラインメニュー（こげ茶エリア）に入った瞬間、背景全体もこげ茶にする ---
@@ -569,6 +596,4 @@ function showToast(message) {
   setTimeout(() => {
     splash.remove();
   }, 3800);
-
-
 })();
