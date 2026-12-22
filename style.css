@@ -1,4 +1,3 @@
-/* --- 基本設定（コメダ風の温かみのあるクリーム背景と和モダン明朝） --- */
 * {
   box-sizing: border-box;
 }
@@ -7,9 +6,15 @@ body {
   font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
   margin: 0;
   padding: 0;
-  background-color: #fcf2f2; /* 温かみのある生成り・クリーム色 */
-  color: #2b1810; /* 濃いコーヒーブラウン */
+  background-color: #fcf2f2;
+  color: #2b1810;
   letter-spacing: 0.05em;
+  overflow-x: clip;
+  transition: background-color 0.5s ease;
+}
+
+body.dark-menu-mode {
+  background-color: #23120b;
 }
 
 .hidden {
@@ -18,11 +23,10 @@ body {
 
 .container {
   max-width: 1050px;
-  margin: 40px auto;
+  margin: 0 auto 40px !important;
   padding: 0 20px;
 }
 
-/* --- 見出し（毛筆フォント・和風の二重線） --- */
 .section-title {
   font-family: "Yuji Boku", serif;
   font-size: 2.2rem;
@@ -36,7 +40,6 @@ body {
   letter-spacing: 0.12em;
 }
 
-/* --- ヘッダー（重厚なダークブラウン） --- */
 .site-header {
   background: linear-gradient(180deg, #ffffff 0%, #fff4f0 100%);
   color: #ffffff;
@@ -50,7 +53,6 @@ body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
-/* --- ロゴ（傾きなし・毛筆フォント＆手描き画像両対応） --- */
 .logo {
   font-family: Hachi Maru Pop / Yomogi;
   margin: 0;
@@ -74,25 +76,23 @@ body {
   transform: scale(1.02);
 }
 
-/* 手描きロゴ画像（<img src="images/logo.png">）を入れたときのサイズ調整 */
 .logo img {
   height: 55px;
   width: auto;
   display: block;
 }
 
-/* --- カートボタン --- */
 .cart-btn {
-  background-color: #b83b27;
+  background-color: #e7aa00;
   color: #fff9f0;
-  border: 2px solid #ffb31c;
+  border: 2px solid #d18b00;
   padding: 10px 20px;
   border-radius: 6px;
   font-family: "Shippori Mincho", serif;
   font-weight: bold;
   font-size: 1rem;
   cursor: pointer;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 3px 6px rgba(255, 255, 255, 0.3);
   transition: all 0.2s;
 }
 
@@ -101,7 +101,6 @@ body {
   transform: translateY(-2px);
 }
 
-/* --- 共通ボタン（コメダ風の琥珀色立体ボタン） --- */
 .btn {
   border-radius: 6px;
   padding: 12px 16px;
@@ -123,7 +122,7 @@ body {
 }
 
 .btn-primary:hover {
-  background-color: #8a3200; /* ★ linear-gradient をやめて単色にする */
+  background-color: #8a3200;
   transform: translateY(1px);
   box-shadow: 0 2px 0 #54180f;
 }
@@ -139,17 +138,16 @@ body {
   background-color: #e0d3c1;
 }
 
-/* --- メインビジュアル（まほろばニュースの上の看板画像） --- */
 .hero-split-banner {
   display: grid;
-  grid-template-columns: 1fr 1fr; /* 左右均等に2分割 */
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 10px !important;
 }
 
 .hero-split-item {
   position: relative;
-  height: 600px; /* ★ 9:16をやめて高さを制限（お好みで380px〜480pxで調整可） */
+  height: 600px;
   width: 100%;
   border-radius: 12px;
   overflow: hidden;
@@ -160,12 +158,18 @@ body {
     box-shadow 0.35s ease;
 }
 
+a.hero-split-item {
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
+}
+
 .hero-left {
-  border-color: #00882d; /* クリスマスグリーン */
+  border-color: #00882d;
 }
 
 .hero-right {
-  border-color: #b83b27; /* クリスマスレッド */
+  border-color: #b83b27;
 }
 
 .hero-split-item img {
@@ -193,7 +197,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 20px 22px 14px; /* ★ 下の余白を詰めてラベルタグを画像の端に近づける */
+  padding: 20px 22px 14px;
   background: linear-gradient(
     180deg,
     rgba(26, 11, 5, 0) 45%,
@@ -215,7 +219,7 @@ body {
   font-size: 2.1rem;
   font-weight: normal;
   line-height: 1.3;
-  margin: 0 0 10px 0; /* ★ セリフと下のラベルタグの隙間 */
+  margin: 0 0 10px 0;
   letter-spacing: 0.1em;
   text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
 }
@@ -223,45 +227,24 @@ body {
 .hero-split-tag {
   display: inline-block;
   align-self: flex-start;
-  background-color: #0e532b; /* 左：深い緑 */
+  background-color: #0e532b;
   color: #fff9f0;
   border: 1px solid #e6b450;
   font-size: 0.85rem;
   font-weight: bold;
   padding: 4px 12px;
   border-radius: 4px;
-  margin-bottom: 0; /* ★ 下余白をなくして画像の端ギリギリに配置 */
+  margin-bottom: 0;
   letter-spacing: 0.1em;
 }
 
-/* 右側のラベルタグも赤に合わせる場合（緑のままが良ければこの3行は消してOK） */
-.hero-right .hero-split-tag {
-  background-color: #ff22009c;
+.hero-split-tag::after {
+  content: " ＞";
+  font-size: 0.75rem;
 }
 
-@media (max-width: 600px) {
-  .hero-split-banner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 12px; /* ★ ここを小さくする（元は 40px や 50px でした） */
-  }
-
-  .hero-split-item {
-    height: 260px; /* スマホ時の高さ */
-  }
-  .hero-split-caption {
-    padding: 14px 12px 10px;
-  }
-  .hero-split-tag {
-    font-size: 0.7rem;
-    padding: 2px 8px;
-    margin-bottom: 0;
-  }
-  .hero-split-serif {
-    font-size: 1.25rem;
-    margin-bottom: 6px;
-  }
+.hero-right .hero-split-tag {
+  background-color: #ff22009c;
 }
 
 .hero-banner img {
@@ -298,45 +281,55 @@ body {
   text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
 }
 
-/* --- お知らせ・スケジュール（まほろばニュース） --- */
-/* --- まほろばニュース（左へページめくりスライドショー） --- */
-/* --- まほろばニュース（右へ自動スライドする画像カード） --- */
-/* --- まほろばニュース（見出し＆点線は残し、上下の空白をギュッと敷き詰めた版） --- */
 .news-section {
   background: #fffdf9;
   border: 2px solid #dfd3c3;
-  border-radius: 10px;
-  padding: 10px 18px 10px; /* ★ 外枠の上下パディングを最小限に敷き詰める */
-  margin-top: -9px; /* ★ 上の2つの画像との隙間も詰める（調整可） */
-  margin-bottom: 35px;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-radius: 0 !important;
   box-shadow: 0 6px 15px rgba(58, 30, 18, 0.08);
   position: relative;
   z-index: 5;
+  width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  padding: 0 0 23px 0 !important;
+  overflow: hidden;
+  margin-top: 0 !important;
+  margin-bottom: 28px !important;
 }
 
 .news-header-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 6px; /* ★ 見出し文字と点線の間の余白を詰める */
-  margin-bottom: 8px; /* ★ 点線と下のスライドショーの間の余白を詰める */
-  border-bottom: 1px dashed #cbbba8; /* 横の点線 */
+  background: linear-gradient(180deg, #70412d 0%, #77391e 100%) !important;
+  padding: 12px max(24px, calc(50vw - 500px)) !important;
+  margin-bottom: 0 !important;
+  border-bottom: 2px solid #fdca63 !important;
 }
 
 .news-header {
   font-family: "Yuji Boku", serif;
-  font-size: 1.35rem; /* ★ 見出しの高さも少しコンパクトに調整 */
+  font-size: 1.5rem !important;
   font-weight: normal;
-  color: #3e1f14;
+  color: #fff9f0 !important;
   margin: 0;
   line-height: 1.2;
+}
+
+.news-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .news-nav-btn {
   background-color: #f4ece1;
   border: 1px solid #b5a491;
   color: #3e1f14;
-  width: 28px; /* ★ ボタンも少しスリムにして上下幅を節約 */
+  width: 28px;
   height: 28px;
   border-radius: 50%;
   font-size: 0.85rem;
@@ -351,69 +344,138 @@ body {
   border-color: #b83b27;
 }
 
-/* スライドの外枠（選択時の金枠が切れない最小限の4pxだけ確保） */
+.news-slider-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 0 !important;
+}
+
+.news-edge-btn {
+  position: absolute;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 20;
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 50%;
+  background-color: rgba(43, 24, 16, 0.28) !important;
+  backdrop-filter: blur(2px);
+  color: rgba(255, 249, 240, 0.95) !important;
+  border: 1.5px solid rgba(230, 180, 80, 0.5) !important;
+  font-size: 1.55rem !important;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.news-edge-btn:hover {
+  background-color: rgba(177, 65, 0, 0.72) !important;
+  border-color: #e6b450 !important;
+  transform: translateY(-50%) scale(1.06) !important;
+}
+
+.news-edge-btn:active {
+  transform: translateY(-50%) scale(0.95) !important;
+}
+
+.news-edge-btn.news-prev-btn {
+  left: 14vw !important;
+}
+
+.news-edge-btn.news-next-btn {
+  right: 14vw !important;
+}
+
 .news-slider-viewport {
   width: 100%;
   overflow: hidden;
-  padding: 4px 4px; /* ★ 上下8pxから4pxへさらに敷き詰め */
+  padding: 6px 22px 14px !important;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.5) 4%,
+    #000 10%,
+    #000 90%,
+    rgba(0, 0, 0, 0.5) 96%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.5) 4%,
+    #000 10%,
+    #000 90%,
+    rgba(0, 0, 0, 0.5) 96%,
+    transparent 100%
+  );
 }
 
-/* 横に並ぶスライドの列 */
 .news-slider-track {
   display: flex;
-  gap: 18px;
+  gap: 18px !important;
   will-change: transform;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
 }
 
-/* 1枚ごとのニュース画像カード */
-/* 1枚ごとのニュース画像カード（基本状態） */
+.news-slider-track:active {
+  cursor: grabbing;
+}
+
 .news-slide-card {
-  flex: 0 0 calc((100% - 36px) / 2.4); /* 2.4枚見えの絶妙な幅 */
-  border-color: #8c583a;
+  flex: 0 0 calc((100vw - 80px) / 3) !important;
   background: #fff;
   border: 2px solid #dfd3c3;
   border-radius: 8px;
   overflow: hidden;
   text-decoration: none;
   color: #2b1810;
-  opacity: 0.78; /* 選択されていないカードは少し落ち着かせる */
+  opacity: 0.45 !important;
+  transform: scale(0.97);
   box-shadow: 0 4px 10px rgba(58, 30, 18, 0.08);
   transition:
+    opacity 0.45s ease,
     transform 0.45s ease,
     box-shadow 0.45s ease,
-    border-color 0.45s ease,
-    opacity 0.45s ease;
+    border-color 0.45s ease !important;
   display: flex;
   flex-direction: column;
 }
 
-/* ★ 選択中のカード：縁（フチ）を黄金＆赤茶で強調し、浮かび上がらせる */
 .news-slide-card.is-selected {
-  opacity: 1;
-  border-color: #b83b27; /* 鮮やかな朱赤の縁取り */
+  opacity: 1 !important;
+  border-color: #b83b27 !important;
   box-shadow:
     0 0 0 3px #e6b450,
-    0 10px 22px rgba(184, 59, 39, 0.28); /* 外側に金色の光沢枠＋深い影 */
-  transform: translateY(-4px) scale(1.015);
-  z-index: 2;
+    0 12px 26px rgba(58, 30, 18, 0.28) !important;
+  transform: translateY(-4px) scale(1) !important;
+  z-index: 3;
 }
 
-/* 選択中のカードはタイトルも赤茶に強調 */
 .news-slide-card.is-selected .news-slide-title {
   color: #b83b27;
 }
 
 .news-slide-card:hover {
-  opacity: 1;
+  opacity: 0.95 !important;
   transform: translateY(-4px);
   box-shadow: 0 8px 18px rgba(58, 30, 18, 0.16);
 }
-.container {
-  margin-top: 0;
+
+.news-slide-card img {
+  pointer-events: none;
 }
+
 .news-slide-img {
   width: 100%;
-  height: 150px;
+  height: 340px !important;
   overflow: hidden;
   border-bottom: 2px solid #e6b450;
 }
@@ -431,7 +493,7 @@ body {
 }
 
 .news-slide-body {
-  padding: 12px 14px;
+  padding: 16px 18px 20px !important;
   flex: 1;
 }
 
@@ -467,7 +529,7 @@ body {
 }
 
 .news-slide-title {
-  font-size: 0.92rem;
+  font-size: 1.12rem !important;
   font-weight: bold;
   line-height: 1.45;
   margin: 0;
@@ -478,20 +540,154 @@ body {
   color: #b83b27;
 }
 
-/* タブレット・スマホ表示時のカード枚数調整 */
-@media (max-width: 850px) {
-  .news-slide-card {
-    flex: 0 0 calc((100% - 18px) / 2); /* タブレットは2枚並び */
+.philosophy-section {
+  background: #fffdf9;
+  border: 1px solid #dfd3c3;
+  border-radius: 10px;
+  padding: 10px 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(58, 30, 18, 0.06);
+}
+
+.philosophy-inner {
+  border: 1px solid #e6b450;
+  border-radius: 6px;
+  padding: 12px 20px;
+  background: radial-gradient(circle at center, #ffffff 0%, #fcf7f0 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.philosophy-sub {
+  display: inline-block;
+  font-family: "Cinzel", serif;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.2em;
+  color: #b14100;
+  margin-bottom: 2px;
+}
+
+.philosophy-title {
+  font-family: "Yuji Boku", serif;
+  font-size: 1.9rem;
+  font-weight: normal;
+  color: #2b1810;
+  margin: 0 0 6px 0;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+}
+
+.philosophy-text {
+  font-size: 1.1rem;
+  line-height: 2;
+  color: #3e271d;
+  margin: 0 0 10px 0;
+  max-width: 780px;
+}
+
+.philosophy-link-btn {
+  display: inline-block;
+  padding: 5px 18px;
+  border: 1px solid #8c583a;
+  border-radius: 20px;
+  color: #3e1f14;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  background-color: #fffdf9;
+  transition: all 0.2s ease;
+}
+
+.philosophy-link-btn:hover {
+  background-color: #3e1f14;
+  color: #fff9f0;
+  border-color: #3e1f14;
+}
+
+.christmas-banner-header {
+  text-align: center;
+  margin-top: 22px;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.christmas-banner-sub {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 0.22em;
+  color: #0e532b;
+  margin-bottom: 4px;
+}
+
+.christmas-banner-title {
+  font-family: "Yuji Boku", serif;
+  font-size: 1.85rem;
+  font-weight: normal;
+  color: #8c2d19;
+  margin: 0;
+  letter-spacing: 0.12em;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.christmas-banner-title::before,
+.christmas-banner-title::after {
+  content: "";
+  display: inline-block;
+  width: 36px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #e6b450, transparent);
+}
+/*クリスマス限定コーナーを画面暗くしたと同時に光らせる*/
+.christmas-banner-sub,
+.christmas-banner-title {
+  transition:
+    color 0.5s ease,
+    text-shadow 0.5s ease;
+}
+
+body.dark-menu-mode .christmas-banner-sub {
+  color: #fff3cc !important;
+  text-shadow:
+    0 0 6px rgba(255, 235, 160, 0.9),
+    0 0 16px rgba(230, 180, 80, 0.75),
+    0 0 28px rgba(230, 150, 50, 0.55) !important;
+  animation: warmLightLeak 2.8s ease-in-out infinite alternate;
+}
+
+body.dark-menu-mode .christmas-banner-title {
+  color: #ffffff !important;
+  text-shadow:
+    0 0 8px rgba(255, 250, 230, 0.95),
+    0 0 18px rgba(245, 195, 95, 0.8),
+    0 0 34px rgba(220, 140, 40, 0.65),
+    0 0 50px rgba(190, 90, 20, 0.45) !important;
+  animation: warmLightLeak 2.8s ease-in-out infinite alternate;
+}
+
+body.dark-menu-mode .christmas-banner-title::before,
+body.dark-menu-mode .christmas-banner-title::after {
+  box-shadow:
+    0 0 8px rgba(255, 230, 150, 0.9),
+    0 0 18px rgba(230, 180, 80, 0.7);
+}
+
+@keyframes warmLightLeak {
+  0% {
+    filter: brightness(0.95);
+  }
+  100% {
+    filter: brightness(1.18);
   }
 }
 
-@media (max-width: 550px) {
-  .news-slide-card {
-    flex: 0 0 85%; /* スマホは1枚＋次のカードが少し見える幅 */
-  }
-}
-
-/* --- 商品一覧（メニューブック風のカードデザイン） --- */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -553,7 +749,6 @@ body {
   margin: 0 0 16px;
 }
 
-/* --- 商品詳細ページ --- */
 .detail-container {
   background: #fffdf9;
   padding: 35px;
@@ -607,7 +802,6 @@ body {
   font-size: 1.05rem;
 }
 
-/* --- カート画面 --- */
 .cart-container {
   background: #fffdf9;
   padding: 30px;
@@ -615,19 +809,7 @@ body {
   border: 2px solid #dfd3c3;
   box-shadow: 0 8px 20px rgba(58, 30, 18, 0.1);
 }
-.cart-btn {
-  background-color: #e7aa00; /* ★ ここが今の赤茶色！好きな色に変える */
-  color: #fff9f0; /* 文字色 */
-  border: 2px solid #d18b00; /* 枠線の色（黄金色） */
-  padding: 10px 20px;
-  border-radius: 6px;
-  font-family: "Shippori Mincho", serif;
-  font-weight: bold;
-  font-size: 1rem;
-  cursor: pointer;
-  box-shadow: 0 3px 6px rgba(255, 255, 255, 0.3);
-  transition: all 0.2s;
-}
+
 .cart-item {
   display: flex;
   justify-content: space-between;
@@ -648,6 +830,18 @@ body {
   border-radius: 6px;
   margin-right: 18px;
   border: 1px solid #dfd3c3;
+}
+
+.cart-item-link {
+  text-decoration: underline;
+  text-decoration-color: rgba(139, 58, 4, 0.35);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.cart-item-left:hover .cart-item-link {
+  color: #b83b27;
+  text-decoration-color: #b83b27;
 }
 
 .cart-item-right {
@@ -679,10 +873,14 @@ body {
   font-family: "Shippori Mincho", serif;
 }
 
-/* --- 店舗アクセス・地図（全体を70%サイズに収縮＆枠線を地図に密着） --- */
 .access-section .section-title {
   font-size: 1.6rem;
   margin-bottom: 20px;
+}
+
+body.dark-menu-mode .access-section .section-title {
+  color: #fff9f0;
+  border-bottom-color: #e6b450;
 }
 
 .access-card {
@@ -691,17 +889,16 @@ body {
   border-radius: 12px;
   padding: 28px 32px;
   display: flex;
-  flex-direction: row; /* ★ 横並びにする */
-  justify-content: center; /* ★ 広げずに2つの塊を中央に集める */
-  align-items: center; /* ★ 上下の高さを中央に揃える */
-  gap: 28px; /* 文字と地図の間のちょうど良い隙間 */
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
   box-shadow: 0 8px 20px rgba(58, 30, 18, 0.1);
 }
 
-/* 左側：店舗情報（文字は左寄せ） */
 .access-info {
-  flex: 0 1 auto; /* 無駄に横へ広げず内容に合わせた幅にする */
-  text-align: left; /* ★ 文字は左寄せ */
+  flex: 0 1 auto;
+  text-align: left;
   font-size: 0.92rem;
   line-height: 1.75;
 }
@@ -717,11 +914,11 @@ body {
 .map-wrapper {
   width: 55%;
   max-width: 480px;
-  flex-shrink: 0; /* 地図が潰れないように幅をキープ */
+  flex-shrink: 0;
   margin: 0;
   border-radius: 8px;
   overflow: hidden;
-  border: 3px solid #e6b450; /* 黄色い枠線が55%の地図に密着 */
+  border: 3px solid #e6b450;
   line-height: 0;
   box-shadow: 0 4px 12px rgba(58, 30, 18, 0.12);
 }
@@ -732,24 +929,10 @@ body {
   display: block;
   border: none;
 }
-
-/* スマホ表示（680px以下）は縦並びに戻して見やすく調整 */
-@media (max-width: 680px) {
-  .access-card {
-    flex-direction: column;
-    padding: 20px 16px;
-    gap: 18px;
-  }
-  .access-info {
-    width: 100%;
-    text-align: left;
-  }
-  .map-wrapper {
-    width: 100%;
-    max-width: 100%;
-  }
+img {
+  width: 200px;
+  padding-right: -10px;
 }
-/* --- 商品詳細ページのオプション選択エリア（コーヒー豆用） --- */
 .product-options {
   background-color: #f7efe4;
   border: 1px solid #dfd3c3;
@@ -802,7 +985,6 @@ body {
   display: inline-block;
 }
 
-/* --- スライドショーの動き --- */
 .hero-slide {
   position: absolute;
   top: 0;
@@ -827,13 +1009,6 @@ body {
   filter: contrast(1.05) saturate(1.1);
 }
 
-/* --- 上からミルクをコーヒーに落とした画面切り替えエフェクト --- */
-/* --- 上からミルクをコーヒーに落とした画面切り替えエフェクト（繊細なミルクの筋） --- */
-/* --- 画面切り替え：薄く茶色から濃くなり、上から元に戻るエフェクト --- */
-/* --- 画面切り替え：濃い茶色から、下に下がりながら徐々にミルク色に白くなるエフェクト --- */
-/* --- 画面切り替え：上が白・下が茶色のグラデーションで、止まらずなめらかに下がるエフェクト --- */
-/* --- 画面切り替えエフェクト（前半：濃い茶色 → 後半：上が白・下が茶色で下に引く） --- */
-/* --- 画面切り替え：グラデーションの茶色にじわっと染まって戻るだけのエフェクト --- */
 .coffee-fade-overlay {
   position: fixed;
   top: 0;
@@ -841,9 +1016,8 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 9999;
+  z-index: 9;
   opacity: 0;
-  /* 上から下へ深くなる上品なコーヒーブラウンのグラデーション */
   background: linear-gradient(180deg, #44261b 100%);
 }
 
@@ -856,206 +1030,33 @@ body {
     opacity: 0;
   }
   45% {
-    opacity: 0.96; /* グラデーションの茶色にじわっと染まる */
+    opacity: 0.96;
   }
   100% {
-    opacity: 0; /* そのまま透明に戻って次の画面が現れる */
-  }
-}
-/* =========================================
-   スマホ表示（画面幅 600px以下）の最適化
-   ========================================= */
-@media (max-width: 600px) {
-  /* 1. 全体の左右余白を少し詰めて画面を広く使う */
-  .container {
-    margin: 16px auto;
-    padding: 0 12px;
-  }
-
-  .site-header {
-    padding: 10px 14px;
-  }
-  .logo {
-    font-size: 1.55rem;
-    gap: 4px;
-  }
-  .logo-sub {
-    font-size: 0.9rem;
-  }
-  .cart-btn {
-    padding: 8px 12px;
-    font-size: 0.85rem;
-  }
-
-  /* 3. トップの2枚並びバナー：高さを大きくして存在感をアップ */
-  .hero-split-banner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .hero-split-item {
-    height: 330px; /* ★ 250px → 330px に拡大 */
-  }
-  .hero-split-caption {
-    padding: 14px 10px 12px;
-  }
-  .hero-split-serif {
-    font-family: "Cinzel", "Kaisei Decol", serif;
-    font-size: 1rem;
-    margin-bottom: 6px;
-  }
-  .hero-split-tag {
-    font-size: 0.7rem;
-    padding: 3px 8px;
-    margin-bottom: 0;
-  }
-
-  /* 4. まほろばニュース：全体をコンパクトに縮小 */
-  /* 4. まほろばニュース：見出しの帯だけ茶色にし、スマホ向けにコンパクト調整 */
-  .news-section {
-    background: #fffdf9;
-    border: 2px solid #dfd3c3;
-    border-radius: 10px;
-    padding: 0 0 10px 0;
-    margin-bottom: 24px;
-    overflow: hidden;
-  }
-  .news-header-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(180deg, #4d2c1e 0%, #381e13 100%);
-    padding: 8px 12px;
-    margin-bottom: 8px;
-    border-bottom: 2px solid #e6b450;
-  }
-  .news-header {
-    font-size: 0.98rem;
-    color: #fff9f0;
-    margin: 0;
-    line-height: 1.2;
-  }
-  .news-nav-btn {
-    width: 24px;
-    height: 24px;
-    font-size: 0.75rem;
-  }
-  .news-slider-viewport {
-    width: 100%;
-    overflow: hidden;
-    padding: 4px 12px;
-  }
-  .news-slider-track {
-    gap: 10px;
-  }
-  .news-slide-card {
-    flex: 0 0 58%;
-  }
-  .news-slide-img {
-    height: 85px;
-  }
-  .news-slide-body {
-    padding: 8px 10px;
-  }
-  .news-meta {
-    margin-bottom: 4px;
-    gap: 5px;
-  }
-  .news-date {
-    font-size: 0.7rem;
-  }
-  .news-badge {
-    font-size: 0.62rem;
-    padding: 1px 5px;
-  }
-  .news-slide-title {
-    font-size: 0.78rem;
-    line-height: 1.35;
-  }
-
-  /* 5. オンラインメニュー：横2列並びにして1つあたりのサイズを小さく */
-  .section-title {
-    font-size: 1.55rem;
-    margin-bottom: 18px;
-  }
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-  .product-card img {
-    height: 130px;
-  }
-  .product-info {
-    padding: 12px 10px;
-  }
-  .product-title {
-    font-size: 0.9rem;
-    margin-bottom: 6px;
-    line-height: 1.35;
-  }
-  .product-price {
-    font-size: 1.05rem;
-    margin-bottom: 10px;
-  }
-  .product-card .btn {
-    padding: 8px 6px;
-    font-size: 0.8rem;
-  }
-
-  /* 6. 商品詳細・カートのスマホ調整 */
-  .detail-container {
-    padding: 20px 16px;
-    gap: 20px;
-  }
-  .cart-container {
-    padding: 20px 14px;
-  }
-  .cart-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .cart-item-right {
-    width: 100%;
-    text-align: right;
-  }
-  .cart-actions {
-    max-width: 100%;
+    opacity: 0;
   }
 }
 
-/* --- オンラインメニュー専用：焦げ茶色の背景エリア --- */
-/* --- オンラインメニュー専用：斜めに入る焦げ茶色の背景エリア --- */
-/* --- 上部エリア（バナー＋ニュース）をスクロール時に固定 --- */
-/* --- 1. 最初のコンテンツ（バナー＋ニュース）は固定せず普通にスクロール --- */
-/* --- 1. 上部エリア（最初は普通にスクロールし、トリガー位置でピタッと固定） --- */
 .top-sticky-area {
   position: relative;
   z-index: 1;
 }
 
-/* ニュースが真ん中に来た瞬間に発動する固定状態 */
 body.dark-menu-mode .top-sticky-area {
   position: sticky;
-  /* ニュースが真ん中に来たときの画面位置をそのまま維持する */
   top: var(--sticky-top, 0px);
 }
 
-/* --- 2. オンラインメニュー：斜めにカットされて上に巻き上がってくるエリア --- */
 .online-menu-section {
   position: relative;
   z-index: 10;
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
-
   background: linear-gradient(135deg, #3a2015 0%, #23120b 100%);
   padding: 85px max(20px, calc(50vw - 505px)) 110px;
-  margin-top: 180px; /* ★ 50px → 180px に増やして上に上がるタイミングを遅らせる */
+  margin-top: 180px;
   margin-bottom: 40px;
-
-  /* ★ 上だけ斜め（45px）、下は水平（100%）にする */
   clip-path: polygon(0 45px, 100% 0, 100% 100%, 0 100%);
   filter: drop-shadow(0 -14px 24px rgba(0, 0, 0, 0.55));
 }
@@ -1065,46 +1066,11 @@ body.dark-menu-mode .top-sticky-area {
   border-bottom-color: #e6b450;
 }
 
-/* --- 3. 背景色の切り替え設定 --- */
-body {
-  overflow-x: clip;
-  transition: background-color 0.5s ease;
-}
-
-body.dark-menu-mode {
-  background-color: #23120b;
-}
-
-body.dark-menu-mode .access-section .section-title {
-  color: #fff9f0;
-  border-bottom-color: #e6b450;
-}
-@media (max-width: 600px) {
-  .online-menu-section {
-    margin-top: 120px; /* ★ スマホ時も上がるタイミングを少し遅らせる */
-    padding: 55px 12px 75px;
-    /* ★ スマホ時も上だけ斜め（24px）、下は水平（100%）にする */
-    clip-path: polygon(0 24px, 100% 0, 100% 100%, 0 100%);
-  }
-}
-/* --- ヒーローバナーをリンク（<a>）にしたときの調整 --- */
-a.hero-split-item {
-  display: block;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.hero-split-tag::after {
-  content: " ＞";
-  font-size: 0.75rem;
-}
-/* --- 自動で流れて薄くなって消える通知エフェクト（トースト通知） --- */
-/* --- 自動で流れて薄くなる通知エフェクト（画面上部・中央表示） --- */
 .toast-container {
   position: fixed;
-  top: 90px; /* PC時のヘッダーのすぐ下 */
+  top: 90px;
   left: 50%;
-  transform: translateX(-50%); /* ★ 画面の横幅のど真ん中に配置 */
+  transform: translateX(-50%);
   z-index: 10000;
   display: flex;
   flex-direction: column;
@@ -1132,8 +1098,6 @@ a.hero-split-item {
   gap: 10px;
   width: fit-content;
   max-width: 100%;
-
-  /* ★ 下からスッと浮き上がり、数秒後に上へ流れながら薄くなって消える */
   animation: toastCenterSlideAndFade 3.2s cubic-bezier(0.22, 1, 0.36, 1)
     forwards;
 }
@@ -1156,47 +1120,33 @@ a.hero-split-item {
 @keyframes toastCenterSlideAndFade {
   0% {
     opacity: 0;
-    transform: translateY(-15px) scale(0.95); /* 上からスッと降りてくる */
+    transform: translateY(-15px) scale(0.95);
   }
   15% {
     opacity: 1;
-    transform: translateY(0) scale(1); /* 真ん中の位置でピタッと止まる */
+    transform: translateY(0) scale(1);
   }
   75% {
     opacity: 1;
-    transform: translateY(0); /* しっかり読める時間 */
+    transform: translateY(0);
   }
   100% {
     opacity: 0;
-    transform: translateY(-15px); /* 上へ流れながら薄くなって消える */
+    transform: translateY(-15px);
   }
 }
 
-/* スマホ表示時はヘッダーの高さに合わせて位置だけ微調整 */
-@media (max-width: 600px) {
-  .toast-container {
-    top: 68px;
-  }
-  .cafe-toast {
-    font-size: 0.88rem;
-    padding: 11px 16px;
-  }
-}
-/* =========================================
-   オープニング演出：茶色の背景に鹿・鳥・花が舞うモーション
-   ========================================= */
+/*鹿さんオープニング*/
 .opening-splash {
   position: fixed;
   inset: 0;
-  z-index: 99999;
-  /* ★ 最初は透けない濃い珈琲ブラウン */
+  z-index: 9;
   background: radial-gradient(circle at center, #4a281a 0%, #23120b 100%);
   overflow: hidden;
   pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  /* 全体3.8秒のうち、2.6秒後（終わる1.2秒前）から透け始める */
   animation: splashCrossFade 3.8s ease-in-out forwards;
 }
 
@@ -1206,17 +1156,14 @@ a.hero-split-item {
     visibility: visible;
   }
   68% {
-    /* ★ 2.6秒（終わる1.2秒前）までは完全に濃い茶色のままキープ */
     opacity: 1;
   }
   100% {
-    /* 残り1.2秒かけてゆっくり透けながらトップページが現れる */
     opacity: 0;
     visibility: hidden;
   }
 }
 
-/* 中央に浮かび上がる「まほろばCAFE」のロゴ演出 */
 .opening-logo-text {
   font-family: "Yuji Boku", serif;
   color: #fff9f0;
@@ -1229,6 +1176,7 @@ a.hero-split-item {
   opacity: 0;
   animation: openingLogoReveal 4.2s ease-out forwards;
 }
+
 @keyframes openingLogoReveal {
   0% {
     opacity: 0;
@@ -1249,13 +1197,11 @@ a.hero-split-item {
   }
 }
 
-/* 共通の浮遊アイテム設定 */
 .splash-item {
   position: absolute;
   pointer-events: none;
 }
 
-/* --- 1. 鹿（左から右へ軽やかに跳ねて駆け抜ける） --- */
 .splash-deer {
   bottom: 14%;
   left: -160px;
@@ -1275,13 +1221,13 @@ a.hero-split-item {
     opacity: 0.96;
   }
   20% {
-    transform: translate3d(24vw, -36px, 0) rotate(-7deg); /* 1回目の跳躍の頂点 */
+    transform: translate3d(24vw, -36px, 0) rotate(-7deg);
   }
   38% {
-    transform: translate3d(48vw, 0px, 0) rotate(4deg); /* 軽やかに着地 */
+    transform: translate3d(48vw, 0px, 0) rotate(4deg);
   }
   58% {
-    transform: translate3d(74vw, -40px, 0) rotate(-8deg); /* 2回目の跳躍の頂点 */
+    transform: translate3d(74vw, -40px, 0) rotate(-8deg);
   }
   78% {
     transform: translate3d(98vw, 0px, 0) rotate(3deg);
@@ -1295,13 +1241,11 @@ a.hero-split-item {
   }
 }
 
-/* --- 2. 鳥（斜め上に向かって優雅に飛び交う） --- */
 .splash-bird {
   width: 48px;
   height: 48px;
   color: #f5deb3;
   opacity: 0;
-  /* ★ ease-in-out をやめて linear（一定速度）にすることで途中停止を防止 */
   animation: birdFlyAcross var(--dur, 4.6s) linear var(--delay, 0s) forwards;
 }
 
@@ -1320,20 +1264,17 @@ a.hero-split-item {
     opacity: 0.92;
   }
   100% {
-    /* ★ 画面の右端・上端を完全に通り抜ける位置まで移動 */
     transform: translate3d(130vw, -42vh, 0) scale(1.1) rotate(-8deg);
     opacity: 0;
   }
 }
 
-/* --- 3. 花（画面全体でくるくる舞い散る） --- */
 .splash-flower {
   width: var(--size, 34px);
   height: var(--size, 34px);
   color: var(--color, #f4a4b8);
   opacity: 0;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
-  /* ★ ease-out をやめて linear（一定速度）にし、60%速度の約4.0秒で落ちる */
   animation: flowerRollAndFall var(--dur, 4s) linear var(--delay, 0s) forwards;
 }
 
@@ -1355,697 +1296,310 @@ a.hero-split-item {
       rotate(300deg);
   }
   100% {
-    /* ★ 画面の底（112vh）まで止まらずに落ち切りながら消える */
     transform: translate3d(var(--sway, 15px), 112vh, 0) rotate(360deg);
     opacity: 0;
   }
 }
-/* スマホ表示時は鹿や文字サイズを少しコンパクトに調整 */
-@media (max-width: 600px) {
-  .opening-logo-text {
-    font-size: 1.85rem;
-  }
-  .splash-deer {
-    width: 80px;
-    height: 80px;
-    bottom: 18%;
-  }
-}
-/* --- まほろばニュース：左右ボタン並び＆ドラッグ・スワイプ操作用 --- */
-.news-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.news-slider-track {
-  cursor: grab;
-  user-select: none; /* ドラッグ中に文字が青く選択されるのを防ぐ */
-  touch-action: pan-y; /* スマホで縦スクロールを邪魔せず横スワイプを検知する */
-}
-
-.news-slider-track:active {
-  cursor: grabbing;
-}
-
-.news-slide-card img {
-  pointer-events: none; /* 画像自体がドラッグされてゴーストが出るのを防ぐ */
-}
-@media (max-width: 600px) {
-  .news-section {
-    padding: 0 0 10px 0;
-    margin-bottom: 24px;
-  }
-  .news-header-row {
-    padding: 8px 12px;
-    margin-bottom: 8px;
-  }
-  .news-slider-viewport {
-    padding: 4px 12px;
-  }
-}
-/* =========================================
-   「まほろばニュース」の見出し帯だけを茶色にする（最終優先）
-   ========================================= */
-.news-section {
-  background: #fffdf9 !important;
-  padding: 0 0 12px 0 !important;
-  overflow: hidden !important;
-}
-
-.news-header-row {
-  background: linear-gradient(180deg, #70412d 0%, #77391e 100%) !important;
-  padding: 10px 18px !important;
-  margin-bottom: 10px !important;
-  border-bottom: 2px solid #fdca63 !important;
-}
-
-.news-header {
-  color: #fff9f0 !important;
-}
-
-.news-slider-viewport {
-  padding: 4px 18px !important;
-}
-
-@media (max-width: 600px) {
-  .news-header-row {
-    padding: 8px 12px !important;
-    margin-bottom: 8px !important;
-  }
-  .news-slider-viewport {
-    padding: 4px 12px !important;
-  }
-}
-/* =========================================
-   ニュースを上、2枚バナーを下に入れ替えた際の余白調整
-   ========================================= */
-.news-section {
-  margin-top: 0 !important;
-  margin-bottom: 18px !important; /* ニュースと下の2枚バナーの間の心地よい隙間 */
-}
-
-.hero-split-banner {
-  margin-bottom: 10px !important;
-}
-
-@media (max-width: 600px) {
-  .news-section {
-    margin-bottom: 14px !important;
-  }
-}
-/* =========================================
-   まほろばニュース：画面端までフルワイド化＆左右端のスライドを薄くする
-   ========================================= */
-.news-section {
-  /* ★ 画面の左右の端いっぱいまで大きく広げる */
-  width: 100vw !important;
-  margin-left: calc(50% - 50vw) !important;
-  margin-right: calc(50% - 50vw) !important;
-  border-radius: 0 !important; /* 画面端にぴったり沿うよう角丸をなくす */
-  border-left: none !important;
-  border-right: none !important;
-  margin-top: -20px !important; /* ヘッダー下の余白を詰めてスッキリ見せる */
-  margin-bottom: 28px !important;
-  padding-bottom: 23px !important;
-}
-
-/* 茶色の見出し帯の中身も、画面の広がりに合わせてゆったり配置 */
-.news-header-row {
-  padding: 12px max(24px, calc(50vw - 500px)) !important;
-  margin-bottom: 14px !important;
-}
-
-.news-header {
-  font-size: 1.5rem !important; /* 見出しも少し大きく迫力を出す */
-}
-
-/* ★ スライド表示エリア：左右の端（8%分）が見切れるにつれてふわっと薄くなるマスク */
-.news-slider-viewport {
-  padding: 8px 0 !important;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.35) 5%,
-    #000 13%,
-    #000 87%,
-    rgba(0, 0, 0, 0.35) 95%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.35) 5%,
-    #000 13%,
-    #000 87%,
-    rgba(0, 0, 0, 0.35) 95%,
-    transparent 100%
-  );
-}
-
-/* カード1枚あたりのサイズも大きめにして見ごたえをアップ */
-/* カード1枚あたりのサイズ：画面幅いっぱいに「ちょうど3個」が堂々と並ぶ幅に計算 */
-/* ★ 選択されていないカード：ボックス全体を薄くして控えめにする */
-.news-slide-card {
-  flex: 0 0 calc((100vw - 80px) / 3.1) !important;
-  opacity: 0.45 !important; /* ★ ボックス全体を薄くする（お好みで 0.4〜0.55 で調整可） */
-  transform: scale(1.08) !important; /* 少しだけ小さくして奥行きを出す */
-  transition:
-    opacity 0.45s ease,
-    transform 0.45s ease,
-    box-shadow 0.45s ease,
-    border-color 0.45s ease !important;
-}
-
-/* ★ 選択されているカード（.is-selected）：そのままくっきり鮮やかに浮かび上がらせる */
-.news-slide-card.is-selected {
-  opacity: 1 !important;
-  transform: translateY(-4px) scale(1.3) !important;
-  border-color: #b83b27 !important;
-  box-shadow:
-    0 0 0 3px #e6b450,
-    0 12px 26px rgba(58, 30, 18, 0.28) !important;
-  z-index: 3;
-}
-
-/* マウスを乗せたとき（ホバー時）も一時的にくっきり見せる */
-.news-slide-card:hover {
-  opacity: 0.95 !important;
-}
-
-.news-slide-img {
-  height: 280px !important; /* 3個並びの大きなカードに合わせて写真もゆったり大きく */
-}
-
-.news-slide-body {
-  padding: 16px 18px !important;
-}
-
-.news-slide-title {
-  font-size: 1.05rem !important; /* カードが大きくなった分、文字も読みやすく大きく */
-}
-
-/* =========================================
-   1. PC表示：1番目(左)・2番目(ど真ん中・選択)・3番目(右)が完全に中央揃えで並ぶ設定
-   ========================================= */
-.news-slider-viewport {
-  padding: 12px 22px !important;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.5) 4%,
-    #000 10%,
-    #000 90%,
-    rgba(0, 0, 0, 0.5) 96%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.5) 4%,
-    #000 10%,
-    #000 90%,
-    rgba(0, 0, 0, 0.5) 96%,
-    transparent 100%
-  );
-}
-
-.news-slider-track {
-  gap: 18px !important;
-}
-
-.news-slide-card {
-  /* ★ 左右の余白(22px×2=44px)と隙間(18px×2=36px)を引いて3等分するため、2番目が1pxのズレもなくど真ん中に来る */
-  flex: 0 0 calc((100vw - 80px) / 3) !important;
-  opacity: 0.45 !important;
-  transform: scale(0.97);
-  transition:
-    opacity 0.45s ease,
-    transform 0.45s ease,
-    box-shadow 0.45s ease,
-    border-color 0.45s ease !important;
-}
-
-.news-slide-card.is-selected {
-  opacity: 1 !important;
-  transform: translateY(-4px) scale(1) !important; /* ★ scale(1)にすることで横幅計算がズレない */
-  border-color: #b83b27 !important;
-  box-shadow:
-    0 0 0 3px #e6b450,
-    0 12px 26px rgba(58, 30, 18, 0.28) !important;
-  z-index: 3;
-}
-
-/* =========================================
-   2. タブレット・スマホ表示（800px以下）：2番目(選択中)が画面のど真ん中に来て左右が半分見切れる設定
-   ========================================= */
+/*800px以下だと狭くなるためコンテナが中央に来るように*/
 @media (max-width: 800px) {
-  .news-section {
-    margin-top: -8px !important;
-    margin-bottom: 18px !important;
-    padding-bottom: 16px !important;
+  .container {
+    margin-top: 0px !important;
   }
+
+  .news-section {
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+    padding-bottom: 14px !important;
+  }
+
   .news-header-row {
     padding: 10px 14px !important;
-    margin-bottom: 12px !important;
+    margin-bottom: 0 !important;
   }
+
   .news-header {
     font-size: 1.1rem !important;
   }
+
+  .news-slider-viewport {
+    padding: 6px 0 12px 17vw !important;
+  }
+
   .news-slider-track {
     gap: 12px !important;
-  }
-  .news-slide-card {
-    /* ★ カードの横幅を 66vw（画面幅の66%）に大きく設定 */
-    flex: 0 0 66vw !important;
-  }
-  .news-slider-viewport {
-    /* ★ 2番目（インデックス1）が画面のど真ん中(50vw)に来る正確な計算式：
-       (100vw - 66vw)/2 = 17vw から、1枚目(66vw)＋隙間(12px)を引いた位置に合わせるため、
-       1枚目の右端が見切れる余白を「17vw - 66vw - 12px」ではなく、
-       左端の開始位置を「17vw」にしつつ、1枚目の左半分が画面外に出るようネガティブマージンで調整 */
-    padding-left: 17vw !important;
-    padding-right: 0 !important;
-  }
-  .news-slider-track {
-    /* ★ 1枚目(66vw)＋隙間(12px)分だけ最初から左へずらしておくことで、2番目がど真ん中(17vw〜83vw)にピタッと収まる */
     margin-left: calc(-66vw - 12px) !important;
   }
+
+  .news-slide-card {
+    flex: 0 0 66vw !important;
+  }
+
   .news-slide-img {
-    height: 170px !important;
+    height: 260px !important;
   }
+
   .news-slide-body {
-    padding: 10px 11px !important;
+    padding: 12px 14px 14px !important;
   }
+
   .news-meta {
     margin-bottom: 5px !important;
     gap: 5px !important;
   }
+
   .news-date {
     font-size: 0.75rem !important;
   }
+
   .news-badge {
     font-size: 0.65rem !important;
     padding: 2px 6px !important;
   }
+
   .news-slide-title {
     font-size: 0.88rem !important;
     line-height: 1.38 !important;
   }
 }
-/* =========================================
-   会社の理念（まほろばの想い）：高さを抑えたスリム横並び版
-   ========================================= */
-.philosophy-section {
-  background: #fffdf9;
-  border: 1px solid #dfd3c3;
-  border-radius: 10px;
-  padding: 10px 18px;
-  margin-bottom: 16px;
-  box-shadow: 0 4px 12px rgba(58, 30, 18, 0.06);
-}
+/*地図用*/
+@media (max-width: 680px) {
+  .access-card {
+    flex-direction: column;
+    padding: 20px 16px;
+    gap: 18px;
+  }
 
-/* 内側の金枠も上下余白を最小限に圧縮 */
-.philosophy-inner {
-  border: 1px solid #e6b450;
-  border-radius: 6px;
-  padding: 12px 20px;
-  background: radial-gradient(circle at center, #ffffff 0%, #fcf7f0 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
+  .access-info {
+    width: 100%;
+    text-align: left;
+  }
 
-.philosophy-sub {
-  display: inline-block;
-  font-family: "Cinzel", serif;
-  font-size: 1rem;
-  font-weight: bold;
-  letter-spacing: 0.2em;
-  color: #b14100;
-  margin-bottom: 2px;
+  .map-wrapper {
+    width: 100%;
+    max-width: 100%;
+  }
 }
-
-.philosophy-title {
-  font-family: "Yuji Boku", serif;
-  font-size: 1.9rem;
-  font-weight: normal;
-  color: #2b1810;
-  margin: 0 0 6px 0;
-  letter-spacing: 0.08em;
-  line-height: 1.3;
-}
-
-.philosophy-text {
-  font-size: 1.1rem;
-  line-height: 2;
-  color: #3e271d;
-  margin: 0 0 10px 0;
-  max-width: 780px;
-}
-
-.philosophy-link-btn {
-  display: inline-block;
-  padding: 5px 18px;
-  border: 1px solid #8c583a;
-  border-radius: 20px;
-  color: #3e1f14;
-  text-decoration: none;
-  font-size: 0.8rem;
-  font-weight: bold;
-  letter-spacing: 0.05em;
-  background-color: #fffdf9;
-  transition: all 0.2s ease;
-}
-
-.philosophy-link-btn:hover {
-  background-color: #3e1f14;
-  color: #fff9f0;
-  border-color: #3e1f14;
-}
-
-/* スマホ表示（600px以下）はさらにコンパクトに圧縮 */
+/*スマホで見たとき*/
 @media (max-width: 600px) {
-  .news-slide-img {
-    height: 225px !important;
+  .container {
+    margin: 0 auto 16px !important;
+    padding: 0 12px;
   }
-  .news-slide-body {
-    padding: 16px 14px 18px !important;
-  }
-  .pc-only {
-    display: none;
-  }
-  .philosophy-section {
-    padding: 7px 8px;
-    margin-bottom: 12px;
-  }
-  .philosophy-inner {
-    padding: 10px 10px;
-  }
-  .philosophy-sub {
-    font-size: 0.62rem;
-  }
-  .philosophy-title {
-    font-size: 1.25rem;
-    margin-bottom: 4px;
-  }
-  .philosophy-text {
-    font-size: 0.76rem;
-    line-height: 1.45;
-    margin-bottom: 8px;
-  }
-  .philosophy-link-btn {
-    font-size: 0.74rem;
-    padding: 4px 14px;
-  }
-}
-/* =========================================
-   2枚画像の上のタイトル：「クリスマス限定ケーキ発売！」
-   ========================================= */
-.christmas-banner-header {
-  text-align: center;
-  margin-top: 22px;
-  margin-bottom: 14px;
-  position: relative;
-}
 
-.christmas-banner-sub {
-  display: block;
-  font-family: "Cinzel", serif;
-  font-size: 0.72rem;
-  font-weight: bold;
-  letter-spacing: 0.22em;
-  color: #0e532b; /* クリスマスグリーン */
-  margin-bottom: 4px;
-}
-
-.christmas-banner-title {
-  font-family: "Yuji Boku", serif;
-  font-size: 1.85rem;
-  font-weight: normal;
-  color: #8c2d19; /* クリスマスレッド（深みのある茜色） */
-  margin: 0;
-  letter-spacing: 0.12em;
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-}
-
-/* タイトルの左右に金色の飾り線を添える */
-.christmas-banner-title::before,
-.christmas-banner-title::after {
-  content: "";
-  display: inline-block;
-  width: 36px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #e6b450, transparent);
-}
-
-/* スマホ表示（600px以下）のサイズ調整 */
-@media (max-width: 600px) {
-  .christmas-banner-header {
-    margin-top: 16px;
-    margin-bottom: 10px;
+  .site-header {
+    padding: 10px 14px;
   }
-  .christmas-banner-sub {
-    font-size: 0.65rem;
+
+  .logo {
+    font-size: 1.55rem;
+    gap: 4px;
   }
-  .christmas-banner-title {
-    font-size: 1.15rem;
-    gap: 6px;
-    white-space: nowrap;
+
+  .logo-sub {
+    font-size: 0.9rem;
   }
-  .christmas-banner-title::before,
-  .christmas-banner-title::after {
-    width: 14px;
+
+  .cart-btn {
+    padding: 8px 12px;
+    font-size: 0.85rem;
   }
-  .news-slide-card {
-    opacity: 1 !important; /* ★ 選択されていない左右のボックスも薄くせずくっきり表示 */
+
+  .hero-split-banner {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px !important;
   }
-}
-/* =========================================
-   0.6の位置で背景がこげ茶になった瞬間、光が漏れ出すように発光させる
-   ========================================= */
-.christmas-banner-sub,
-.christmas-banner-title {
-  transition:
-    color 0.5s ease,
-    text-shadow 0.5s ease;
-}
 
-/* ★ CHRISTMAS SPECIAL 2026：シャンパンゴールドの光がふわっと漏れ出す */
-body.dark-menu-mode .christmas-banner-sub {
-  color: #fff3cc !important;
-  text-shadow:
-    0 0 6px rgba(255, 235, 160, 0.9),
-    0 0 16px rgba(230, 180, 80, 0.75),
-    0 0 28px rgba(230, 150, 50, 0.55) !important;
-  animation: warmLightLeak 2.8s ease-in-out infinite alternate;
-}
-
-/* ★ クリスマス限定ケーキ発売！：白熱電球やキャンドルのように温かい光が周囲に広がる */
-body.dark-menu-mode .christmas-banner-title {
-  color: #ffffff !important;
-  text-shadow:
-    0 0 8px rgba(255, 250, 230, 0.95),
-    0 0 18px rgba(245, 195, 95, 0.8),
-    0 0 34px rgba(220, 140, 40, 0.65),
-    0 0 50px rgba(190, 90, 20, 0.45) !important;
-  animation: warmLightLeak 2.8s ease-in-out infinite alternate;
-}
-
-/* 左右の金色の飾り線も光が漏れるように輝かせる */
-body.dark-menu-mode .christmas-banner-title::before,
-body.dark-menu-mode .christmas-banner-title::after {
-  box-shadow:
-    0 0 8px rgba(255, 230, 150, 0.9),
-    0 0 18px rgba(230, 180, 80, 0.7);
-}
-
-/* 光がゆらめきながら漏れ出すアニメーション */
-@keyframes warmLightLeak {
-  0% {
-    filter: brightness(0.95);
+  .hero-split-item {
+    height: 330px;
   }
-  100% {
-    filter: brightness(1.18);
+
+  .hero-split-caption {
+    padding: 14px 10px 12px;
   }
-}
-/* =========================================
-   ニューススライダー左右端の「＜」「＞」ナビゲーションボタン
-   ========================================= */
-/* =========================================
-   スライドショーの「＜」「＞」：内側へ寄せて大きく＆より半透明に
-   ========================================= */
-.news-slider-wrapper {
-  position: relative;
-  width: 100%;
-  padding-top: 0 !important;
-}
 
-.news-edge-btn {
-  position: absolute;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-  z-index: 20;
-  /* ★ ボタン自体を大きくする（42px → 54px） */
-  width: 54px !important;
-  height: 54px !important;
-  border-radius: 50%;
-  /* ★ 透明度を高めて、後ろの画像がしっかり透ける軽やかな半透明にする */
-  background-color: rgba(43, 24, 16, 0.28) !important;
-  backdrop-filter: blur(2px);
-  color: rgba(255, 249, 240, 0.95) !important;
-  border: 1.5px solid rgba(230, 180, 80, 0.5) !important;
-  /* ★ 中の「＜」「＞」文字も大きくする */
-  font-size: 1.55rem !important;
-  font-weight: bold;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
-}
+  .hero-split-serif {
+    font-family: "Cinzel", "Kaisei Decol", serif;
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
 
-/* ホバー・タップ時は少しだけ濃くして押しやすくする */
-.news-edge-btn:hover {
-  background-color: rgba(177, 65, 0, 0.72) !important;
-  border-color: #e6b450 !important;
-  transform: translateY(-50%) scale(1.06) !important;
-}
+  .hero-split-tag {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    margin-bottom: 0;
+  }
 
-.news-edge-btn:active {
-  transform: translateY(-50%) scale(0.95) !important;
-}
+  .news-section {
+    margin-bottom: 14px !important;
+  }
 
-/* ★ PC表示：端（14px）ではなく、かなり内側（画面幅の12%〜14%内側）へ配置 */
-.news-edge-btn.news-prev-btn {
-  left: 14vw !important;
-}
+  .news-header-row {
+    padding: 8px 12px !important;
+  }
 
-.news-edge-btn.news-next-btn {
-  right: 14vw !important;
-}
+  .news-header {
+    font-size: 0.98rem !important;
+  }
 
-/* スマホ表示（600px以下）のサイズと内側の位置調整 */
-@media (max-width: 600px) {
+  .news-nav-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 0.75rem;
+  }
+
   .news-edge-btn {
     width: 44px !important;
     height: 44px !important;
     font-size: 1.25rem !important;
   }
-  /* ★ スマホでも端ではなく、真ん中のボックスのすぐ左右（8vw内側）に配置 */
+
   .news-edge-btn.news-prev-btn {
     left: 8vw !important;
   }
+
   .news-edge-btn.news-next-btn {
     right: 8vw !important;
   }
-}
-/* =========================================
-   ヘッダーとニュースの隙間をなくし、その分スライドを大きくする
-   ========================================= */
-.container {
-  margin-top: 0 !important; /* ★ ヘッダー下の40pxの隙間をゼロにする */
-}
 
-.news-section {
-  margin-top: 0 !important;
-  border-top: none !important; /* ヘッダーの影の下に自然に繋がるよう上枠線を消す */
-}
+  .news-slide-card {
+    opacity: 1 !important; /*これによってスマホで見たとき際のスライドショーが見やすい*/
+  }
 
-/* ★ 隙間を詰めた分、PCのスライド写真とカードをさらに大きくする */
-.news-slide-img {
-  height: 245px !important; /* 210px → 245px に拡大 */
-}
+  .pc-only {
+    display: none;
+  }
 
-.news-slide-body {
-  padding: 18px 20px !important;
-}
+  /*企業理念*/
+  .philosophy-section {
+    padding: 7px 8px;
+    margin-bottom: 12px;
+  }
 
-.news-slide-title {
-  font-size: 1.12rem !important;
-}
+  .philosophy-inner {
+    padding: 10px 10px;
+  }
 
-/* ★ スマホ表示（800px以下）も隙間をゼロにし、スライドをさらに大きく縦長に */
-@media (max-width: 800px) {
-  .container {
-    margin-top: 0px !important;
+  .philosophy-sub {
+    font-size: 0.62rem;
   }
-  .news-section {
-    margin-top: 0 !important;
-  }
-  .news-slide-img {
-    height: 250px !important; /* スマホの写真もさらに大きく迫力アップ */
-  }
-  .news-slide-body {
-    padding: 16px 14px 20px !important;
-  }
-}
-/* =========================================
-   茶色い帯のすぐ下まで上の隙間を詰め、カードを長く大きくする
-   ========================================= */
-/* 1. 茶色い帯の下の余白をなくす */
-.news-header-row {
-  margin-bottom: 0 !important;
-}
 
-/* 2. スライド枠の上の余白を最小限（金縁が切れない 6px だけ）にして、カードを茶色い帯のすぐ下まで引き上げる */
-.news-slider-viewport {
-  padding-top: 6px !important;
-  padding-bottom: 14px !important;
-}
+  .philosophy-title {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+  }
 
-/* 3. 上の隙間を詰めた分、画像とカードをさらに長く大きくする */
-.news-slide-img {
-  height: 340px !important; /* ★ 290px → 340px に伸ばしてカードを縦に長くする */
-}
+  .philosophy-text {
+    font-size: 0.76rem;
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
 
-.news-slide-body {
-  padding: 16px 18px 20px !important;
-}
+  .philosophy-link-btn {
+    font-size: 0.74rem;
+    padding: 4px 14px;
+  }
 
-/* スマホ表示（800px以下）も同じように茶色い帯のすぐ下まで詰めて長くする */
-@media (max-width: 800px) {
-  .news-header-row {
-    margin-bottom: 0 !important;
+  .christmas-banner-header {
+    margin-top: 16px;
+    margin-bottom: 10px;
   }
-  .news-slider-viewport {
-    padding-top: 6px !important;
-    padding-bottom: 12px !important;
-  }
-  .news-slide-img {
-    height: 310px !important; /* ★ スマホでもカードを縦に長く伸ばす */
-  }
-}
-/* =========================================
-   スマホ画面：ニュースのボックスの高さを少し減らしてスッキリさせる
-   ========================================= */
-@media (max-width: 800px) {
-  .news-section {
-    padding-bottom: 14px !important;
-    margin-bottom: 16px !important;
-  }
-  .news-slide-img {
-    height: 260px !important; /* ★ 高さを少し減らす（お好みで 190px〜230px で調整可） */
-  }
-  .news-slide-body {
-    padding: 12px 14px 14px !important;
-  }
-}
-/* カート内の商品名をリンクらしく見せる */
-.cart-item-link {
-  text-decoration: underline;
-  text-decoration-color: rgba(139, 58, 4, 0.35);
-  text-underline-offset: 3px;
-  transition: color 0.2s ease;
-}
 
-.cart-item-left:hover .cart-item-link {
-  color: #b83b27;
-  text-decoration-color: #b83b27;
+  .christmas-banner-sub {
+    font-size: 0.65rem;
+  }
+
+  .christmas-banner-title {
+    font-size: 1.15rem;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .christmas-banner-title::before,
+  .christmas-banner-title::after {
+    width: 14px;
+  }
+
+  .section-title {
+    font-size: 1.55rem;
+    margin-bottom: 18px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .product-card img {
+    height: 130px;
+  }
+
+  .product-info {
+    padding: 12px 10px;
+  }
+
+  .product-title {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+
+  .product-price {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+  }
+
+  .product-card .btn {
+    padding: 8px 6px;
+    font-size: 0.8rem;
+  }
+
+  .detail-container {
+    padding: 20px 16px;
+    gap: 20px;
+  }
+
+  .cart-container {
+    padding: 20px 14px;
+  }
+
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .cart-item-right {
+    width: 100%;
+    text-align: right;
+  }
+
+  .cart-actions {
+    max-width: 100%;
+  }
+
+  .online-menu-section {
+    margin-top: 120px;
+    padding: 55px 12px 75px;
+    clip-path: polygon(0 24px, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .toast-container {
+    top: 68px;
+  }
+
+  .cafe-toast {
+    font-size: 0.88rem;
+    padding: 11px 16px;
+  }
+
+  .opening-logo-text {
+    font-size: 1.85rem;
+  }
+
+  .splash-deer {
+    width: 80px;
+    height: 80px;
+    bottom: 18%;
+  }
 }

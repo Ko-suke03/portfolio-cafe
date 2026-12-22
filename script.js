@@ -20,7 +20,7 @@ const products = [
     id: 3,
     name: "オリジナルロゴ入りマグカップ",
     price: 1980,
-    image: "images/ダウンロード (1).jpg",
+    image: "images/IMG_7418.jpg",
     description:
       "温かみのある赤膚焼の陶器マグカップ。毎日のコーヒータイムに寄り添うシンプルなデザインです。",
   },
@@ -28,7 +28,7 @@ const products = [
     id: 4,
     name: "濃厚宇治抹茶のテリーヌショコラ",
     price: 580,
-    image: "images/ダウンロード.jpg",
+    image: "images/IMG_7416 (1).jpg",
     description:
       "京都宇治の一番茶を贅沢に使用した、生チョコのようになめらかな口溶けの濃厚スイーツです。ギフトにも最適です。",
   },
@@ -533,7 +533,7 @@ function showToast(message) {
   `;
   splash.appendChild(deer);
 
-  // 3. 飛び交う「鳥」のシルエット（3羽・60%速度でゆったり飛び抜ける）
+  // 3. 飛び交う「鳥」のシルエット
   const birdPositions = [
     { top: "26%", left: "-70px", delay: "0.15s", dur: "4.5s" },
     { top: "38%", left: "-100px", delay: "0.55s", dur: "4.8s" },

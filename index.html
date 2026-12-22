@@ -14,12 +14,9 @@
 </head>
 
 <body>
-    <!-- ★ オープニング演出用（鹿・鳥・花が舞う茶色の幕） -->
     <div id="opening-splash" class="opening-splash"></div>
-    <!-- 画面切り替えエフェクト用の幕 -->
     <div id="coffee-overlay" class="coffee-fade-overlay"></div>
 
-    <!-- ヘッダー -->
     <header class="site-header">
         <h1 class="logo" onclick="showPage('list')">まほろば<span class="logo-sub">CAFE</span></h1>
         <button class="cart-btn" onclick="showPage('cart')">
@@ -28,39 +25,37 @@
     </header>
 
     <main class="container page-transition">
-        <!-- 1. 商品一覧画面 -->
         <section id="page-list">
-
-            <!-- ★ 上部固定エリア（バナー＋ニュース） -->
-            <!-- ★ 上部固定エリア（ニュースが上・2枚バナーが下） -->
             <div class="top-sticky-area">
-                <!-- 1. まほろばニュース（上に移動） -->
+                <!--まほろばニュース-->
                 <div class="news-section">
                     <div class="news-header-row">
                         <h2 class="news-header">まほろばニュース（お知らせ・イベント）</h2>
                     </div>
 
-                    <!-- スライドショーの上に半透明の「＜」「＞」を重ねる枠 -->
+                <!--スライドショーの大なり小なり-->
                     <div class="news-slider-wrapper">
                         <button type="button" class="news-edge-btn news-prev-btn" aria-label="左へ戻る">＜</button>
 
+                        <button type="button" class="news-edge-btn news-next-btn" aria-label="右へ進む">＞</button>
+
                         <div class="news-slider-viewport">
                             <div class="news-slider-track" id="news-track">
-                                <!-- 1つ目のニュース -->
+                                <!-- 1つ目ニュース -->
                                 <a href="event-matcha.html" class="news-slide-card">
                                     <div class="news-slide-img">
-                                        <img src="images/ダウンロード.jpg" alt="濃厚宇治抹茶のテリーヌショコラ" />
+                                        <img src="images/IMG_7416 (1).jpg" alt="濃厚宇治抹茶のテリーヌショコラ" />
                                     </div>
                                     <div class="news-slide-body">
                                         <div class="news-meta">
-                                            <span class="news-date">2026.12.9</span>
+                                            <span class="news-date">2026.12.8</span>
                                             <span class="news-badge badge-new">新発売</span>
                                         </div>
                                         <p class="news-slide-title">「濃厚宇治抹茶のテリーヌショコラ」がオンラインストアで発売されました！</p>
                                     </div>
                                 </a>
 
-                                <!-- 2つ目のニュース -->
+                                <!-- 2つ目ニュース -->
                                 <a href="event-valentine.html" class="news-slide-card">
                                     <div class="news-slide-img">
                                         <img src="images/image_49644b45.jpeg" alt="クリスマス限定ブレンド豆" />
@@ -74,7 +69,7 @@
                                     </div>
                                 </a>
 
-                                <!-- 3つ目のニュース -->
+                                <!-- 3つ目ニュース -->
                                 <a href="event-holiday.html" class="news-slide-card">
                                     <div class="news-slide-img">
                                         <img src="images/store.jpg" alt="店舗外観・営業スケジュール" />
@@ -88,7 +83,7 @@
                                     </div>
                                 </a>
 
-                                <!-- 4つ目のニュース -->
+                                <!-- 4つ目ニュース -->
                                 <a href="event-strawberry.html" class="news-slide-card">
                                     <div class="news-slide-img">
                                         <img src="images/image_76732208.jpeg" alt="春限定スイーツ" />
@@ -103,13 +98,11 @@
                                 </a>
                             </div>
                         </div>
-
-                        <!-- ★ 抜けていた右端の「＞」ボタンを追加！ -->
-                        <button type="button" class="news-edge-btn news-next-btn" aria-label="右へ進む">＞</button>
+                      
                     </div>
                 </div>
-                <!-- ★ ここで「まほろばニュース（.news-section）」が正しく終わる -->
-
+              
+                <!--企業理念のセクション-->
                 <section class="philosophy-section">
 
                     <div class="philosophy-inner">
@@ -126,15 +119,11 @@
                         </div>
                     </div>
                 </section>
-                <!-- ★ 2枚画像のすぐ上に追加するタイトル -->
+                <!--クリスマス限定コーナー-->
                 <div class="christmas-banner-header">
                     <span class="christmas-banner-sub">🦌CHRISTMAS SPECIAL 2026🦌</span>
                     <h2 class="christmas-banner-title">クリスマス限定ケーキ発売！</h2>
                 </div>
-
-
-
-                <!-- 2. 2枚並び比較ヒーローバナー（下に移動） -->
                 <div class="hero-split-banner">
                     <!-- 左側：チョコレートケーキ -->
                     <a href="chocolate.html" class="hero-split-item hero-left">
@@ -155,8 +144,8 @@
                     </a>
                 </div>
             </div>
-            <!-- ★ 上部固定エリアここまで -->
-            <!-- ★ オンラインメニューのセクション（斜め焦げ茶色） -->
+            <!-- 上部固定エリアここまで -->
+            <!-- ↓ オンラインメニューのセクション -->
             <div class="online-menu-section">
                 <h2 class="section-title">オンラインメニュー</h2>
                 <div id="product-grid" class="product-grid"></div>
@@ -164,12 +153,12 @@
 
         </section>
 
-        <!-- 2. 商品詳細画面 -->
+        <!--商品詳細画面 -->
         <section id="page-detail" class="hidden">
             <div id="detail-content" class="detail-container"></div>
         </section>
 
-        <!-- 3. カート画面 -->
+        <!--カート画面 -->
         <section id="page-cart" class="hidden">
             <div class="cart-container">
                 <h2 class="section-title">ショッピングカート</h2>
@@ -200,12 +189,15 @@
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1166.2000413484016!2d135.78322259494684!3d34.572730707062206!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60013184c8eeac3d%3A0xa6c8f0cff7705c85!2z5aWI6Imv55yM56uL6auY562J5oqA6KGT5bCC6ZaA5qCh!5e1!3m2!1sja!2sjp!4v1794796632821!5m2!1sja!2sjp"
                         width="100%" height="260" style="border:0;" allowfullscreen="" loading="lazy"
                         referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        
+
+                
                 </div>
+                <img src="qrcode_chrome.png" alt="画像の説明">
             </div>
         </section>
     </footer>
 
-    <!-- JavaScriptの読み込み -->
     <script src="script.js"></script>
 </body>
 

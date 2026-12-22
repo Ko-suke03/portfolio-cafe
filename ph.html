@@ -9,139 +9,6 @@
     <link rel="preconnect" href="https://gstatic.com" crossorigin />
     <link href="https://googleapis.com" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
-    <style>
-        /* 理念ページ専用の装飾スタイル */
-        .philosophy-page-hero {
-            background: linear-gradient(135deg, #3a2015 0%, #23120b 100%);
-            color: #fff9f0;
-            border: 2px solid #e6b450;
-            border-radius: 12px;
-            padding: 45px 30px;
-            text-align: center;
-            margin-bottom: 35px;
-            box-shadow: 0 10px 25px rgba(58, 30, 18, 0.22);
-        }
-
-        .philosophy-page-hero .sub {
-            font-family: "Cinzel", serif;
-            color: #e6b450;
-            font-size: 0.85rem;
-            letter-spacing: 0.25em;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .philosophy-page-hero h2 {
-            font-family: "Yuji Boku", serif;
-            font-size: 2.1rem;
-            font-weight: normal;
-            margin: 0 0 18px 0;
-            letter-spacing: 0.12em;
-            line-height: 1.4;
-        }
-
-        .philosophy-page-hero p {
-            font-size: 1rem;
-            line-height: 2;
-            max-width: 680px;
-            margin: 0 auto;
-            color: #f4ece1;
-        }
-
-        /* 3つのこだわりカード */
-        .commitment-list {
-            display: flex;
-            flex-direction: column;
-            gap: 28px;
-            margin-bottom: 40px;
-        }
-
-        .commitment-card {
-            background: #fffdf9;
-            border: 2px solid #dfd3c3;
-            border-radius: 12px;
-            padding: 28px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 28px;
-            align-items: center;
-            box-shadow: 0 6px 18px rgba(58, 30, 18, 0.08);
-        }
-
-        .commitment-card:nth-child(even) {
-            flex-direction: row-reverse;
-            /* 2つ目は画像と文章を左右入れ替えてリズムを出す */
-        }
-
-        .commitment-img {
-            flex: 1;
-            min-width: 260px;
-            max-width: 380px;
-            height: 240px;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 2px solid #e6b450;
-        }
-
-        .commitment-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .commitment-body {
-            flex: 1.4;
-            min-width: 260px;
-        }
-
-        .commitment-num {
-            font-family: "Cinzel", serif;
-            font-size: 0.85rem;
-            font-weight: bold;
-            color: #b14100;
-            letter-spacing: 0.15em;
-            display: block;
-            margin-bottom: 6px;
-        }
-
-        .commitment-body h3 {
-            font-family: "Yuji Boku", serif;
-            font-size: 1.55rem;
-            font-weight: normal;
-            color: #2b1810;
-            margin: 0 0 14px 0;
-            padding-bottom: 8px;
-            border-bottom: 1px dashed #b5a491;
-        }
-
-        .commitment-body p {
-            font-size: 0.96rem;
-            line-height: 1.9;
-            color: #3e271d;
-            margin: 0;
-        }
-
-        @media (max-width: 600px) {
-            .philosophy-page-hero {
-                padding: 30px 18px;
-            }
-
-            .philosophy-page-hero h2 {
-                font-size: 1.5rem;
-            }
-
-            .commitment-card {
-                padding: 18px 16px;
-                gap: 18px;
-            }
-
-            .commitment-img {
-                max-width: 100%;
-                height: 190px;
-            }
-        }
-    </style>
 </head>
 
 <body>
@@ -158,7 +25,7 @@
     <main class="container">
         <h2 class="section-title">まほろばの理念・こだわり</h2>
 
-        <!-- メインメッセージ枠 -->
+        <!-- メインメッセージ -->
         <div class="philosophy-page-hero">
             <span class="sub">OUR PHILOSOPHY</span>
             <h2>一杯の珈琲に、<br />奈良の静寂と温もりを。</h2>
@@ -229,7 +96,7 @@
             <div class="access-card">
                 <div class="access-info">
                     <h3>まほろばCAFE 本店</h3>
-                    <p>〒630-0000 奈良県〇〇市〇〇町1-2-3</p>
+                    <p>〒636-0212 奈良県磯城郡三宅町石見440</p>
                     <p>営業時間：8:00 〜 19:00（定休日：水曜日）</p>
                 </div>
             </div>
@@ -238,3 +105,135 @@
 </body>
 
 </html>
+<style>
+    .philosophy-page-hero {
+        background: linear-gradient(135deg, #3a2015 0%, #23120b 100%);
+        color: #fff9f0;
+        border: 2px solid #e6b450;
+        border-radius: 12px;
+        padding: 45px 30px;
+        text-align: center;
+        margin-bottom: 35px;
+        box-shadow: 0 10px 25px rgba(58, 30, 18, 0.22);
+    }
+
+    .philosophy-page-hero .sub {
+        font-family: "Cinzel", serif;
+        color: #e6b450;
+        font-size: 0.85rem;
+        letter-spacing: 0.25em;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .philosophy-page-hero h2 {
+        font-family: "Yuji Boku", serif;
+        font-size: 2.1rem;
+        font-weight: normal;
+        margin: 0 0 18px 0;
+        letter-spacing: 0.12em;
+        line-height: 1.4;
+    }
+
+    .philosophy-page-hero p {
+        font-size: 1rem;
+        line-height: 2;
+        max-width: 680px;
+        margin: 0 auto;
+        color: #f4ece1;
+    }
+
+    /* 3つのこだわりカード */
+    .commitment-list {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        margin-bottom: 40px;
+    }
+
+    .commitment-card {
+        background: #fffdf9;
+        border: 2px solid #dfd3c3;
+        border-radius: 12px;
+        padding: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        align-items: center;
+        box-shadow: 0 6px 18px rgba(58, 30, 18, 0.08);
+    }
+
+    .commitment-card:nth-child(even) {
+        flex-direction: row-reverse;
+        /* 2つ目は画像と文章を左右入れ替えてリズムを出す */
+    }
+
+    .commitment-img {
+        flex: 1;
+        min-width: 260px;
+        max-width: 380px;
+        height: 240px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 2px solid #e6b450;
+    }
+
+    .commitment-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .commitment-body {
+        flex: 1.4;
+        min-width: 260px;
+    }
+
+    .commitment-num {
+        font-family: "Cinzel", serif;
+        font-size: 0.85rem;
+        font-weight: bold;
+        color: #b14100;
+        letter-spacing: 0.15em;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .commitment-body h3 {
+        font-family: "Yuji Boku", serif;
+        font-size: 1.55rem;
+        font-weight: normal;
+        color: #2b1810;
+        margin: 0 0 14px 0;
+        padding-bottom: 8px;
+        border-bottom: 1px dashed #b5a491;
+    }
+
+    .commitment-body p {
+        font-size: 0.96rem;
+        line-height: 1.9;
+        color: #3e271d;
+        margin: 0;
+    }
+
+    @media (max-width: 600px) {
+        .philosophy-page-hero {
+            padding: 30px 18px;
+        }
+
+        .philosophy-page-hero h2 {
+            font-size: 1.5rem;
+        }
+
+        .commitment-card {
+            padding: 18px 16px;
+            gap: 18px;
+        }
+
+        .commitment-img {
+            max-width: 100%;
+            height: 190px;
+        }
+    }
+</style>
